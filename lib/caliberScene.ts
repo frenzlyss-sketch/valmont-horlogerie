@@ -350,7 +350,8 @@ function buildDaylightStudioEnvironment(
 ): THREE_NS.Texture {
   const pmrem = new THREE.PMREMGenerator(renderer);
   const envScene = new THREE.Scene();
-  envScene.background = new THREE.Color(0xf3eee4);
+  // Rich dark-charcoal studio flags give Platinum & Rose Gold crisp photographic specular edges
+  envScene.background = new THREE.Color(0x231e19);
 
   const panels: Array<{
     pos: [number, number, number];
@@ -358,10 +359,11 @@ function buildDaylightStudioEnvironment(
     color: number;
     intensity: number;
   }> = [
-    { pos: [6, 8, 7], scale: [10, 10, 0.2], color: 0xfffaf2, intensity: 2.3 },
-    { pos: [-7, 4, 5], scale: [8, 10, 0.2], color: 0xf7efe4, intensity: 1.7 },
-    { pos: [0, -7, 4], scale: [12, 5, 0.2], color: 0xdfd4c2, intensity: 1.1 },
-    { pos: [0, 3, -8], scale: [12, 8, 0.2], color: 0xfff6ea, intensity: 1.6 },
+    { pos: [6, 9, 8], scale: [9, 6, 0.2], color: 0xfffaf2, intensity: 4.5 },
+    { pos: [-8, 5, 6], scale: [6, 11, 0.2], color: 0xf7eee0, intensity: 3.2 },
+    { pos: [0, -8, 5], scale: [12, 4, 0.2], color: 0xc2b29b, intensity: 1.5 },
+    { pos: [2, 4, -9], scale: [14, 7, 0.2], color: 0xfff4e4, intensity: 2.8 },
+    { pos: [-4, -4, -6], scale: [4, 4, 0.2], color: 0xe39b74, intensity: 2.0 },
   ];
 
   panels.forEach((p) => {

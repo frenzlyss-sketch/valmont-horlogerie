@@ -29,19 +29,19 @@ export default function SalonConcierge({
   return (
     <section
       id="salons"
-      className="bg-[#FAF7F2] text-[#1B1815] py-24 lg:py-32 border-t border-[#DCD3C2]"
+      className="bg-[#F6F1E7] text-[#161412] py-24 lg:py-32 border-t border-[#DCD3C2]"
     >
       <div className="max-w-[1440px] mx-auto px-6 sm:px-10 lg:px-16">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-14 lg:gap-16">
           <div className="lg:col-span-5 space-y-10">
             <div>
-              <p className="text-xs uppercase tracking-[0.24em] text-[#B45E3B] mb-3 font-medium">
-                Акт V · Частная аллокация
+              <p className="text-xs uppercase tracking-[0.26em] text-[#C45C39] mb-3 font-medium">
+                Частная аллокация
               </p>
-              <h2 className="font-editorial text-4xl sm:text-5xl leading-[1.08] font-normal">
+              <h2 className="font-editorial text-4xl sm:text-5xl leading-[1.06] font-normal">
                 Салоны и запись на просмотр
               </h2>
-              <p className="text-sm sm:text-base leading-relaxed text-[#5E564C] mt-4 font-light">
+              <p className="text-sm sm:text-base leading-relaxed text-[#5B5247] mt-4 font-light">
                 Годовой выпуск мануфактуры ограничен сорока одним экземпляром.
                 Личная презентация калибра и примерка проходят за закрытыми
                 дверями при участии старшего часового эксперта.
@@ -52,10 +52,10 @@ export default function SalonConcierge({
               {SALONS.map((salon) => (
                 <div key={salon.city} className="py-5 space-y-1.5">
                   <div className="flex items-baseline justify-between gap-4">
-                    <h3 className="font-editorial text-2xl text-[#1B1815]">
+                    <h3 className="font-editorial text-2xl text-[#161412]">
                       {salon.city}
                     </h3>
-                    <span className="text-[11px] uppercase tracking-[0.2em] text-[#B45E3B]">
+                    <span className="text-[11px] uppercase tracking-[0.2em] text-[#C45C39]">
                       {salon.country}
                     </span>
                   </div>
@@ -75,20 +75,20 @@ export default function SalonConcierge({
           <div className="lg:col-span-7 bg-[#FFFDF9] border border-[#DCD3C2] p-8 sm:p-12">
             {submittedDossier ? (
               <div className="h-full flex flex-col justify-center space-y-6 py-8">
-                <div className="inline-flex items-center gap-2 text-xs uppercase tracking-[0.22em] text-[#B45E3B]">
+                <div className="inline-flex items-center gap-2 text-xs uppercase tracking-[0.22em] text-[#C45C39]">
                   <Check className="w-4 h-4" />
                   Заявка зарегистрирована в реестре бутика
                 </div>
-                <h3 className="font-editorial text-3xl sm:text-4xl text-[#1B1815]">
+                <h3 className="font-editorial text-3xl sm:text-4xl text-[#161412]">
                   Персональное досье {submittedDossier}
                 </h3>
-                <p className="text-sm sm:text-base leading-relaxed text-[#5E564C] max-w-lg">
+                <p className="text-sm sm:text-base leading-relaxed text-[#5B5247] max-w-lg">
                   Уважаемый {guestName}, ваш запрос на закрытый просмотр модели{" "}
-                  <span className="text-[#1B1815] font-medium">
+                  <span className="text-[#161412] font-medium">
                     {selectedModel}
                   </span>{" "}
                   в салоне{" "}
-                  <span className="text-[#1B1815] font-medium">
+                  <span className="text-[#161412] font-medium">
                     {selectedSalon}
                   </span>{" "}
                   ({preferredDate}) передан директору салона. Консьерж свяжется
@@ -102,7 +102,7 @@ export default function SalonConcierge({
                       setGuestName("");
                       setGuestContact("");
                     }}
-                    className="px-6 py-3 border border-[#1B1815] text-xs uppercase tracking-[0.2em] hover:bg-[#1B1815] hover:text-[#FAF7F2] transition-colors cursor-pointer"
+                    className="px-6 py-3 border border-[#161412] text-xs uppercase tracking-[0.2em] hover:bg-[#161412] hover:text-[#FAF7F2] transition-colors cursor-pointer"
                   >
                     Оформить еще один запрос
                   </button>
@@ -131,7 +131,7 @@ export default function SalonConcierge({
                       id="model-select"
                       value={selectedModel}
                       onChange={(e) => onChangeModel(e.target.value)}
-                      className="w-full bg-[#FAF7F2] border border-[#D4CBB8] px-4 py-3 text-sm text-[#1B1815] focus:outline-none focus:border-[#B45E3B]"
+                      className="w-full bg-[#FAF7F2] border border-[#D4CBB8] px-4 py-3 text-sm text-[#161412] focus:outline-none focus:border-[#C45C39]"
                     >
                       {TIMEPIECES.map((w) => (
                         <option key={w.id} value={w.name}>
@@ -152,7 +152,7 @@ export default function SalonConcierge({
                       id="salon-select"
                       value={selectedSalon}
                       onChange={(e) => setSelectedSalon(e.target.value)}
-                      className="w-full bg-[#FAF7F2] border border-[#D4CBB8] px-4 py-3 text-sm text-[#1B1815] focus:outline-none focus:border-[#B45E3B]"
+                      className="w-full bg-[#FAF7F2] border border-[#D4CBB8] px-4 py-3 text-sm text-[#161412] focus:outline-none focus:border-[#C45C39]"
                     >
                       {SALONS.map((s) => (
                         <option key={s.city} value={s.city}>
@@ -178,7 +178,7 @@ export default function SalonConcierge({
                       placeholder="Александр Соколов"
                       value={guestName}
                       onChange={(e) => setGuestName(e.target.value)}
-                      className="w-full bg-[#FAF7F2] border border-[#D4CBB8] px-4 py-3 text-sm text-[#1B1815] placeholder:text-[#998F82] focus:outline-none focus:border-[#B45E3B]"
+                      className="w-full bg-[#FAF7F2] border border-[#D4CBB8] px-4 py-3 text-sm text-[#161412] placeholder:text-[#998F82] focus:outline-none focus:border-[#C45C39]"
                     />
                   </div>
 
@@ -196,7 +196,7 @@ export default function SalonConcierge({
                       placeholder="+41 79 000 00 00"
                       value={guestContact}
                       onChange={(e) => setGuestContact(e.target.value)}
-                      className="w-full bg-[#FAF7F2] border border-[#D4CBB8] px-4 py-3 text-sm text-[#1B1815] placeholder:text-[#998F82] focus:outline-none focus:border-[#B45E3B]"
+                      className="w-full bg-[#FAF7F2] border border-[#D4CBB8] px-4 py-3 text-sm text-[#161412] placeholder:text-[#998F82] focus:outline-none focus:border-[#C45C39]"
                     />
                   </div>
                 </div>
@@ -213,7 +213,7 @@ export default function SalonConcierge({
                     type="date"
                     value={preferredDate}
                     onChange={(e) => setPreferredDate(e.target.value)}
-                    className="w-full sm:w-64 bg-[#FAF7F2] border border-[#D4CBB8] px-4 py-3 text-sm text-[#1B1815] tabular-nums focus:outline-none focus:border-[#B45E3B]"
+                    className="w-full sm:w-64 bg-[#FAF7F2] border border-[#D4CBB8] px-4 py-3 text-sm text-[#161412] tabular-nums focus:outline-none focus:border-[#C45C39]"
                   />
                 </div>
 
@@ -224,7 +224,7 @@ export default function SalonConcierge({
                   </p>
                   <button
                     type="submit"
-                    className="px-8 py-4 bg-[#B45E3B] text-[#FAF7F2] text-xs uppercase tracking-[0.22em] hover:bg-[#964A2C] transition-colors duration-500 cursor-pointer"
+                    className="px-8 py-4 bg-[#C45C39] text-[#FAF7F2] text-xs uppercase tracking-[0.22em] hover:bg-[#A64829] transition-colors duration-500 cursor-pointer"
                   >
                     Отправить запрос
                   </button>
