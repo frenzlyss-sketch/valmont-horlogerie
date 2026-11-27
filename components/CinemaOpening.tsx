@@ -66,13 +66,13 @@ export default function CinemaOpening({ onComplete }: CinemaOpeningProps) {
 
           {/* Center Horological Winding Instrument */}
           <motion.div
-            initial={{ opacity: 0, scale: 0.95 }}
+            initial={{ opacity: 1, scale: 0.96 }}
             animate={{
               opacity: phase === "parting" ? 0 : 1,
               scale: phase === "parting" ? 1.04 : 1,
             }}
             transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
-            className="relative z-10 flex flex-col items-center text-center px-6"
+            className="relative z-10 w-full max-w-xl mx-auto flex flex-col items-center justify-center text-center px-6"
           >
             <div className="relative w-28 h-28 mb-8 flex items-center justify-center">
               <svg viewBox="0 0 120 120" className="w-full h-full">

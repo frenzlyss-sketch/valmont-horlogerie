@@ -22,18 +22,22 @@ export default function FilmDirectorBar({
 }: FilmDirectorBarProps) {
   const [progress, setProgress] = useState(0);
   const [activeIndex, setActiveIndex] = useState(0);
+  const [showBar, setShowBar] = useState(false);
 
   useEffect(() => {
     const updateScroll = () => {
+      const y = window.scrollY;
+      setShowBar(y > 220);
+
       const docHeight =
         document.documentElement.scrollHeight - window.innerHeight;
       const pct =
         docHeight > 0
-          ? Math.min(100, Math.max(0, (window.scrollY / docHeight) * 100))
+          ? Math.min(100, Math.max(0, (y / docHeight) * 100))
           : 0;
       setProgress(pct);
 
-      const mid = window.scrollY + window.innerHeight * 0.42;
+      const mid = y + window.innerHeight * 0.42;
       let current = 0;
       CHAPTERS.forEach((ch, idx) => {
         const el = document.getElementById(ch.id);
@@ -49,12 +53,14 @@ export default function FilmDirectorBar({
     return () => window.removeEventListener("scroll", updateScroll);
   }, []);
 
+  if (!showBar && !isPlaying) return null;
+
   const currentChapter = CHAPTERS[activeIndex] || CHAPTERS[0];
 
   return (
     <aside
       aria-label="Режиссерская панель фильма"
-      className="fixed bottom-4 right-4 sm:bottom-6 sm:right-6 z-40 bg-[#FFFDF9]/95 backdrop-blur-md border border-[#DCD3C2] shadow-[0_12px_36px_rgba(27,24,21,0.08)] text-[#1B1815] max-w-[calc(100vw-2rem)]"
+      className="fixed bottom-4 left-1/2 -translate-x-1/2 z-40 bg-[#FFFDF9]/95 backdrop-blur-md border border-[#DCD3C2] shadow-[0_12px_36px_rgba(27,24,21,0.08)] text-[#1B1815] max-w-[calc(100vw-1.5rem)]"
     >
       {/* Top hairline progress track */}
       <div className="h-[2px] w-full bg-[#EFE9DE]">
