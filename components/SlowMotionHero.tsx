@@ -6,10 +6,10 @@ import { motion, useScroll, useSpring, useTransform } from "framer-motion";
 import { ArrowDown } from "lucide-react";
 import { withBasePath } from "@/lib/assets";
 
-const MARQUEE_ITEMS = [
+const RIBBON_STATEMENTS = [
   "Мануфактура Флерье",
-  "Калибр VF-09 · 314 деталей",
-  "Парящий турбийон 0,29 г",
+  "Калибр VF-09",
+  "314 деталей ручной сборки",
   "28 800 полуколебаний в час",
   "Платина 950 и золото 5N",
   "Двойная сборка механизма",
@@ -42,7 +42,7 @@ export default function SlowMotionHero({ introDone }: SlowMotionHeroProps) {
     <section
       id="top"
       ref={heroRef}
-      className="relative bg-[#F6F1E7] text-[#161412] pt-4 pb-0 overflow-hidden"
+      className="relative bg-[#F6F1E7] text-[#11100E] pt-4 pb-0 overflow-hidden"
     >
       {/* Sweeping Kinetic Background Numerals */}
       <motion.div
@@ -73,7 +73,7 @@ export default function SlowMotionHero({ introDone }: SlowMotionHeroProps) {
               initial={{ opacity: 0.95, y: 24 }}
               animate={introDone ? { opacity: 1, y: 0 } : { opacity: 0.95, y: 24 }}
               transition={{ duration: 1.0, delay: 0.08, ease: [0.22, 1, 0.36, 1] }}
-              className="font-editorial text-[3.15rem] sm:text-[4.5rem] lg:text-[5.5rem] leading-[0.98] font-normal tracking-[-0.02em] text-[#161412]"
+              className="font-editorial text-[3.15rem] sm:text-[4.5rem] lg:text-[5.5rem] leading-[0.98] font-normal tracking-[-0.02em] text-[#11100E]"
             >
               Тишина, измеренная в долях секунды
             </motion.h1>
@@ -97,7 +97,7 @@ export default function SlowMotionHero({ introDone }: SlowMotionHeroProps) {
             >
               <a
                 href="#caliber-3d"
-                className="inline-flex items-center gap-3 px-8 py-4 bg-[#C45C39] text-[#FAF7F2] text-xs uppercase tracking-[0.22em] hover:bg-[#A64829] transition-colors duration-500"
+                className="inline-flex items-center gap-3 px-8 py-4 bg-[#11100E] text-[#F6F1E7] text-xs uppercase tracking-[0.22em] hover:bg-[#C45C39] transition-colors duration-500"
               >
                 Войти в механизм
                 <ArrowDown className="w-3.5 h-3.5" />
@@ -105,7 +105,7 @@ export default function SlowMotionHero({ introDone }: SlowMotionHeroProps) {
 
               <a
                 href="#collection"
-                className="text-xs uppercase tracking-[0.22em] text-[#161412] py-2 border-b border-[#B7A993] hover:border-[#C45C39] hover:text-[#C45C39] transition-colors duration-400"
+                className="text-xs uppercase tracking-[0.22em] text-[#11100E] py-2 border-b border-[#11100E] hover:border-[#C45C39] hover:text-[#C45C39] transition-colors duration-400"
               >
                 Четыре калибра
               </a>
@@ -140,20 +140,20 @@ export default function SlowMotionHero({ introDone }: SlowMotionHeroProps) {
         </div>
       </div>
 
-      {/* Continuous Slow-Motion Kinetic Ticker Ribbon */}
-      <div className="relative z-10 border-t border-b border-[#DDD4C2] bg-[#EFE8DA] py-4 overflow-hidden">
+      {/* Architectural Matte Black Contrast Editorial Ribbon */}
+      <div className="relative z-10 bg-[#11100E] text-[#F6F1E7] py-5 overflow-hidden">
         <motion.div
           animate={{ x: ["0%", "-50%"] }}
-          transition={{ duration: 42, repeat: Infinity, ease: "linear" }}
-          className="flex items-center gap-12 whitespace-nowrap w-max"
+          transition={{ duration: 48, repeat: Infinity, ease: "linear" }}
+          className="flex items-center whitespace-nowrap w-max"
         >
-          {[...MARQUEE_ITEMS, ...MARQUEE_ITEMS].map((item, idx) => (
+          {[...RIBBON_STATEMENTS, ...RIBBON_STATEMENTS].map((item, idx) => (
             <span
               key={`${item}-${idx}`}
-              className="text-xs uppercase tracking-[0.26em] text-[#5B5247] flex items-center gap-12"
+              className="font-editorial text-lg sm:text-xl tracking-[0.06em] text-[#EFE8DA] flex items-center"
             >
-              <span>{item}</span>
-              <span className="w-1.5 h-1.5 bg-[#C45C39] rotate-45 inline-block" />
+              <span className="px-8 sm:px-12">{item}</span>
+              <span className="w-8 h-px bg-[#5C5348]" />
             </span>
           ))}
         </motion.div>

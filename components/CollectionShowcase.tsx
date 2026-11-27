@@ -49,7 +49,6 @@ function ParallaxTiltCard({
     >
       <button
         type="button"
-        data-cursor="Изучить"
         onMouseMove={handleMove}
         onMouseLeave={() => setTilt({ rx: 0, ry: 0 })}
         onClick={() => onInspect(watch)}
@@ -74,11 +73,11 @@ function ParallaxTiltCard({
           <span className="block text-[11px] uppercase tracking-[0.22em] text-[#C45C39] tabular-nums mb-1">
             {watch.reference} · {watch.material}
           </span>
-          <h3 className="font-editorial text-3xl sm:text-[2.15rem] leading-tight text-[#161412] font-normal">
+          <h3 className="font-editorial text-3xl sm:text-[2.15rem] leading-tight text-[#11100E] font-normal">
             {watch.name}
           </h3>
         </div>
-        <span className="text-sm sm:text-base text-[#161412] tabular-nums whitespace-nowrap">
+        <span className="text-sm sm:text-base text-[#11100E] tabular-nums whitespace-nowrap">
           {watch.priceRub}
         </span>
       </div>
@@ -90,9 +89,9 @@ function ParallaxTiltCard({
       <button
         type="button"
         onClick={() => onInspect(watch)}
-        className="inline-flex items-center gap-2 text-xs uppercase tracking-[0.2em] text-[#161412] hover:text-[#C45C39] transition-colors cursor-pointer"
+        className="inline-flex items-center gap-2 text-xs uppercase tracking-[0.2em] text-[#11100E] hover:text-[#C45C39] transition-colors cursor-pointer"
       >
-        Открыть калибр и лупу
+        Рассмотреть калибр
         <ArrowUpRight className="w-3.5 h-3.5" />
       </button>
     </motion.article>
@@ -107,19 +106,10 @@ export default function CollectionShowcase({
   const [inspectorSide, setInspectorSide] = useState<"dial" | "caseback">(
     "dial"
   );
-  const [macroLoupe, setMacroLoupe] = useState({
+  const [macroPan, setMacroPan] = useState({
     active: false,
     xPct: 50,
     yPct: 50,
-    px: 0,
-    py: 0,
-  });
-  const [modalLoupe, setModalLoupe] = useState({
-    active: false,
-    xPct: 50,
-    yPct: 50,
-    px: 0,
-    py: 0,
   });
 
   const { scrollYProgress } = useScroll({
@@ -147,30 +137,25 @@ export default function CollectionShowcase({
   return (
     <section
       id="collection"
-      className="bg-[#F6F1E7] text-[#161412] py-24 lg:py-36"
+      className="bg-[#F6F1E7] text-[#11100E] py-24 lg:py-36"
     >
       <div className="max-w-[1440px] mx-auto px-6 sm:px-10 lg:px-16">
-        {/* Featured Live Macro Loupe Spread (Immediate Sensory Immersion) */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-16 items-center pb-24 lg:pb-32">
+        {/* Matte Black Editorial Macro Contrast Block */}
+        <div className="bg-[#11100E] text-[#F6F1E7] grid grid-cols-1 lg:grid-cols-12 items-center mb-24 lg:mb-32">
           <div className="lg:col-span-7">
             <div
-              data-cursor="2.2x Лупа"
               onMouseMove={(e) => {
                 const r = e.currentTarget.getBoundingClientRect();
-                const px = e.clientX - r.left;
-                const py = e.clientY - r.top;
-                setMacroLoupe({
+                setMacroPan({
                   active: true,
-                  xPct: (px / r.width) * 100,
-                  yPct: (py / r.height) * 100,
-                  px,
-                  py,
+                  xPct: ((e.clientX - r.left) / r.width) * 100,
+                  yPct: ((e.clientY - r.top) / r.height) * 100,
                 });
               }}
               onMouseLeave={() =>
-                setMacroLoupe((p) => ({ ...p, active: false }))
+                setMacroPan({ active: false, xPct: 50, yPct: 50 })
               }
-              className="relative overflow-hidden bg-[#ECE4D4] aspect-[16/10] cursor-crosshair"
+              className="relative overflow-hidden aspect-[16/10] cursor-zoom-in"
             >
               <Image
                 src={macroSrc}
@@ -178,36 +163,27 @@ export default function CollectionShowcase({
                 width={1280}
                 height={853}
                 sizes="(max-width: 1024px) 100vw, 58vw"
+                style={{
+                  transformOrigin: `${macroPan.xPct}% ${macroPan.yPct}%`,
+                  transform: macroPan.active ? "scale(1.42)" : "scale(1)",
+                  transition: "transform 0.85s cubic-bezier(0.22, 1, 0.36, 1)",
+                }}
                 className="w-full h-full object-cover"
               />
-              {macroLoupe.active && (
-                <div
-                  aria-hidden="true"
-                  className="pointer-events-none hidden md:block absolute w-48 h-48 rounded-[50%] border-2 border-[#C45C39] shadow-[0_18px_48px_rgba(22,20,18,0.28)]"
-                  style={{
-                    left: `${macroLoupe.px - 96}px`,
-                    top: `${macroLoupe.py - 96}px`,
-                    backgroundImage: `url(${macroSrc})`,
-                    backgroundRepeat: "no-repeat",
-                    backgroundSize: "220% 220%",
-                    backgroundPosition: `${macroLoupe.xPct}% ${macroLoupe.yPct}%`,
-                  }}
-                />
-              )}
             </div>
           </div>
 
-          <div className="lg:col-span-5 space-y-6">
+          <div className="lg:col-span-5 p-8 sm:p-12 lg:p-14 space-y-6">
             <p className="text-xs uppercase tracking-[0.26em] text-[#C45C39] font-medium">
               Оптическое созерцание
             </p>
-            <h2 className="font-editorial text-4xl sm:text-5xl lg:text-[3.4rem] leading-[1.04] font-normal">
+            <h2 className="font-editorial text-4xl sm:text-5xl leading-[1.04] font-normal text-[#FAF7F2]">
               Свет под десятикратной лупой
             </h2>
-            <p className="text-base leading-[1.78] text-[#5B5247] font-light">
-              Наведите курсор на макроснимок каретки турбийона, чтобы рассмотреть
-              зеркальную фаску каждого винта и текстуру ручного гильоше в
-              2,2-кратном приближении.
+            <p className="text-sm sm:text-base leading-[1.78] text-[#B8AFA2] font-light">
+              Проведите взглядом по каретке турбийона: наведите на кадр, чтобы
+              приблизить зеркальную фаску каждого винта и ручную гравировку
+              мостов.
             </p>
           </div>
         </div>
@@ -217,7 +193,7 @@ export default function CollectionShowcase({
           <p className="text-xs uppercase tracking-[0.26em] text-[#C45C39] mb-3 font-medium">
             Собрание 2026 года
           </p>
-          <h2 className="font-editorial text-4xl sm:text-6xl leading-[1.02] font-normal max-w-3xl">
+          <h2 className="font-editorial text-4xl sm:text-6xl leading-[1.02] font-normal max-w-3xl text-[#11100E]">
             Четыре истории о точности
           </h2>
         </div>
@@ -259,7 +235,7 @@ export default function CollectionShowcase({
         </div>
       </div>
 
-      {/* Luminous Daylight Detail & Optical Loupe Modal */}
+      {/* Luminous Daylight Detail Lightbox */}
       <AnimatePresence>
         {inspected && (
           <motion.div
@@ -270,7 +246,7 @@ export default function CollectionShowcase({
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             transition={{ duration: 0.4 }}
-            className="fixed inset-0 z-50 bg-[#161412]/45 backdrop-blur-sm flex items-center justify-center p-4 sm:p-8"
+            className="fixed inset-0 z-50 bg-[#11100E]/55 backdrop-blur-sm flex items-center justify-center p-4 sm:p-8"
             onClick={() => setInspected(null)}
           >
             <motion.div
@@ -279,7 +255,7 @@ export default function CollectionShowcase({
               exit={{ opacity: 0, y: 16 }}
               transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
               onClick={(e) => e.stopPropagation()}
-              className="w-full max-w-5xl bg-[#FAF7F2] text-[#161412] border border-[#DCD3C2] overflow-hidden max-h-[90vh] overflow-y-auto"
+              className="w-full max-w-5xl bg-[#FAF7F2] text-[#11100E] border border-[#DCD3C2] overflow-hidden max-h-[90vh] overflow-y-auto"
             >
               <div className="grid grid-cols-1 lg:grid-cols-12">
                 <div className="lg:col-span-6 bg-[#EFE8DA] flex flex-col justify-between p-6 sm:p-8">
@@ -289,7 +265,7 @@ export default function CollectionShowcase({
                       onClick={() => setInspectorSide("dial")}
                       className={`text-xs uppercase tracking-[0.2em] pb-1 border-b transition-colors cursor-pointer ${
                         inspectorSide === "dial"
-                          ? "border-[#C45C39] text-[#161412] font-medium"
+                          ? "border-[#C45C39] text-[#11100E] font-medium"
                           : "border-transparent text-[#665C50]"
                       }`}
                     >
@@ -300,7 +276,7 @@ export default function CollectionShowcase({
                       onClick={() => setInspectorSide("caseback")}
                       className={`text-xs uppercase tracking-[0.2em] pb-1 border-b transition-colors cursor-pointer ${
                         inspectorSide === "caseback"
-                          ? "border-[#C45C39] text-[#161412] font-medium"
+                          ? "border-[#C45C39] text-[#11100E] font-medium"
                           : "border-transparent text-[#665C50]"
                       }`}
                     >
@@ -308,45 +284,14 @@ export default function CollectionShowcase({
                     </button>
                   </div>
 
-                  <div
-                    onMouseMove={(e) => {
-                      const r = e.currentTarget.getBoundingClientRect();
-                      const px = e.clientX - r.left;
-                      const py = e.clientY - r.top;
-                      setModalLoupe({
-                        active: true,
-                        xPct: (px / r.width) * 100,
-                        yPct: (py / r.height) * 100,
-                        px,
-                        py,
-                      });
-                    }}
-                    onMouseLeave={() =>
-                      setModalLoupe((p) => ({ ...p, active: false }))
-                    }
-                    className="relative aspect-[4/3] w-full overflow-hidden bg-[#F6F1E7] cursor-crosshair"
-                  >
+                  <div className="relative aspect-[4/3] w-full overflow-hidden bg-[#F6F1E7] group">
                     <Image
                       src={modalImgSrc}
                       alt={inspected.name}
                       width={1000}
                       height={750}
-                      className="w-full h-full object-cover"
+                      className="w-full h-full object-cover transition-transform duration-[1100ms] ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-[1.08]"
                     />
-                    {modalLoupe.active && (
-                      <div
-                        aria-hidden="true"
-                        className="pointer-events-none hidden md:block absolute w-40 h-40 rounded-[50%] border-2 border-[#C45C39] shadow-[0_14px_38px_rgba(22,20,18,0.25)]"
-                        style={{
-                          left: `${modalLoupe.px - 80}px`,
-                          top: `${modalLoupe.py - 80}px`,
-                          backgroundImage: `url(${modalImgSrc})`,
-                          backgroundRepeat: "no-repeat",
-                          backgroundSize: "220% 220%",
-                          backgroundPosition: `${modalLoupe.xPct}% ${modalLoupe.yPct}%`,
-                        }}
-                      />
-                    )}
                   </div>
 
                   <p className="text-xs text-[#5E5449] mt-4 leading-relaxed">
@@ -371,7 +316,7 @@ export default function CollectionShowcase({
                         type="button"
                         onClick={() => setInspected(null)}
                         aria-label="Закрыть карточку"
-                        className="p-2 text-[#665C50] hover:text-[#161412] cursor-pointer"
+                        className="p-2 text-[#665C50] hover:text-[#11100E] cursor-pointer"
                       >
                         <X className="w-5 h-5" />
                       </button>
@@ -402,7 +347,7 @@ export default function CollectionShowcase({
                           className="py-2.5 flex items-baseline justify-between gap-4"
                         >
                           <dt className="text-[#6B6155]">{k}</dt>
-                          <dd className="text-right text-[#161412] tabular-nums font-medium">
+                          <dd className="text-right text-[#11100E] tabular-nums font-medium">
                             {v}
                           </dd>
                         </div>
@@ -429,7 +374,7 @@ export default function CollectionShowcase({
                         onSelectForViewing(inspected.name);
                         setInspected(null);
                       }}
-                      className="inline-block text-center px-6 py-3.5 bg-[#C45C39] text-[#FAF7F2] text-xs uppercase tracking-[0.2em] hover:bg-[#A64829] transition-colors"
+                      className="inline-block text-center px-6 py-3.5 bg-[#11100E] text-[#FAF7F2] text-xs uppercase tracking-[0.2em] hover:bg-[#C45C39] transition-colors"
                     >
                       Запросить просмотр
                     </a>

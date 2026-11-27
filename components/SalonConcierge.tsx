@@ -224,7 +224,7 @@ export default function SalonConcierge({
                   </p>
                   <button
                     type="submit"
-                    className="px-8 py-4 bg-[#C45C39] text-[#FAF7F2] text-xs uppercase tracking-[0.22em] hover:bg-[#A64829] transition-colors duration-500 cursor-pointer"
+                    className="px-8 py-4 bg-[#11100E] text-[#FAF7F2] text-xs uppercase tracking-[0.22em] hover:bg-[#C45C39] transition-colors duration-500 cursor-pointer"
                   >
                     Отправить запрос
                   </button>

@@ -1,7 +1,6 @@
 "use client";
 
 import React, { useCallback, useState } from "react";
-import AtelierCursor from "@/components/AtelierCursor";
 import CinemaOpening from "@/components/CinemaOpening";
 import Header from "@/components/Header";
 import SlowMotionHero from "@/components/SlowMotionHero";
@@ -25,7 +24,6 @@ export default function MaisonClientExperience() {
 
   return (
     <>
-      <AtelierCursor />
       <CinemaOpening onComplete={handleIntroComplete} />
       <Header />
       <main>
