@@ -1,0 +1,82 @@
+@import "tailwindcss";
+
+:root {
+  --limestone: #F5F1EA;
+  --alabaster: #FAF8F4;
+  --travertine: #DDD5C7;
+  --prussian: #0D1520;
+  --prussian-deep: #091019;
+  --ink: #0E1622;
+  --ink-muted: #4E5968;
+  --blued-steel: #1F4778;
+  --blued-steel-light: #7FA5D6;
+  --ruby: #8B2635;
+  --copper-hairline: #946346;
+}
+
+html {
+  scroll-behavior: smooth;
+  background-color: var(--limestone);
+  color: var(--ink);
+}
+
+body {
+  background-color: var(--limestone);
+  color: var(--ink);
+  font-family: var(--font-manrope), "Manrope", -apple-system, BlinkMacSystemFont, sans-serif;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+
+.font-editorial {
+  font-family: var(--font-cormorant), "Cormorant Garamond", Georgia, serif;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Custom subtle slow-motion Ken Burns and scroll reveal curves */
+@keyframes slowBreath {
+  0% {
+    transform: scale(1) translate3d(0, 0, 0);
+  }
+  50% {
+    transform: scale(1.045) translate3d(-0.5%, -0.4%, 0);
+  }
+  100% {
+    transform: scale(1) translate3d(0, 0, 0);
+  }
+}
+
+.animate-slow-breath {
+  animation: slowBreath 24s cubic-bezier(0.37, 0, 0.63, 1) infinite;
+  will-change: transform;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-slow-breath {
+    animation: none;
+  }
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+/* Editorial scrollbar styling */
+::-webkit-scrollbar {
+  width: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--limestone);
+}
+
+::-webkit-scrollbar-thumb {
+  background: #B8AE9E;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--blued-steel);
+}
