@@ -23,7 +23,7 @@ const SITE_URL =
   "https://frenzlyss-sketch.github.io/valmont-horlogerie";
 
 export const viewport: Viewport = {
-  themeColor: "#F5F1EA",
+  themeColor: "#FAF7F2",
   width: "device-width",
   initialScale: 1,
 };
@@ -32,15 +32,14 @@ export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: "Valmont & Fils: Мануфактура высокого часового искусства, Флерье",
   description:
-    "Независимая швейцарская мануфактура Valmont & Fils. Механические калибры с парящим турбийоном, вечным календарем и двойным хронографом, выполненные в платине 950 и золоте 18К.",
+    "Интерактивный фильм и коллекция швейцарской мануфактуры Valmont & Fils. Калибр VF-09 в 3D, парящий турбийон, оптическая лупа часовщика и ручная отделка из Флерье.",
   keywords: [
     "Valmont & Fils",
     "швейцарские часы люкс",
-    "парящий турбийон",
+    "парящий турбийон 3D",
     "мануфактурный калибр",
     "платиновые часы",
     "высокое часовое искусство",
-    "купить швейцарские часы",
   ],
   authors: [{ name: "Manufacture Valmont & Fils, Fleurier" }],
   openGraph: {
@@ -48,15 +47,15 @@ export const metadata: Metadata = {
     locale: "ru_RU",
     url: SITE_URL,
     siteName: "Valmont & Fils",
-    title: "Valmont & Fils: Архитектура механической вечности",
+    title: "Valmont & Fils: Механический фильм в пяти актах",
     description:
-      "Коллекция мануфактурных часов из Флерье. Интерактивная 3D-деконструкция калибра VF-09, ручная фаска и двойная сборка механизма.",
+      "Детализированная 3D-деконструкция калибра VF-09, светлая архитектурная эстетика и частная аллокация коллекционных моделей.",
     images: [
       {
         url: withBasePath("/images/hero-tourbillon.webp"),
         width: 1600,
         height: 900,
-        alt: "Valmont & Fils Tourbillon Céleste в корпусе из платины 950",
+        alt: "Valmont & Fils Tourbillon Souverain в платине 950",
       },
     ],
   },
@@ -64,7 +63,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "Valmont & Fils: Высокое часовое искусство из Флерье",
     description:
-      "Независимая швейцарская мануфактура. Калибр VF-09 с парящим турбийоном, 314 деталей, запас хода 72 часа.",
+      "Мануфактурный калибр VF-09 с парящим турбийоном, 314 деталей, запас хода 72 часа.",
     images: [withBasePath("/images/hero-tourbillon.webp")],
   },
   robots: {
@@ -83,7 +82,7 @@ export default function RootLayout({
       lang="ru"
       className={`${cormorant.variable} ${manrope.variable} h-full`}
     >
-      <body className="min-h-full flex flex-col bg-[#F5F1EA] text-[#0E1622] selection:bg-[#1F4778] selection:text-[#FAF8F4]">
+      <body className="min-h-full flex flex-col bg-[#FAF7F2] text-[#1B1815] selection:bg-[#B45E3B] selection:text-[#FAF7F2]">
         {children}
       </body>
     </html>

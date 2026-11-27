@@ -3,11 +3,9 @@
 import React, { useState } from "react";
 import Image from "next/image";
 import { motion, AnimatePresence } from "framer-motion";
-import { ArrowUpRight, X } from "lucide-react";
-import { TIMEPIECES, type Timepiece } from "@/data/watches";
+import { ArrowUpRight, ZoomIn } from "lucide-react";
+import { TIMEPIECES } from "@/data/watches";
 import { withBasePath } from "@/lib/assets";
-
-const CATEGORIES = ["Все модели", "Турбийон", "Хронограф", "Хронометр"] as const;
 
 interface CollectionShowcaseProps {
   onSelectForViewing: (referenceName: string) => void;
@@ -16,301 +14,276 @@ interface CollectionShowcaseProps {
 export default function CollectionShowcase({
   onSelectForViewing,
 }: CollectionShowcaseProps) {
-  const [activeCategory, setActiveCategory] =
-    useState<(typeof CATEGORIES)[number]>("Все модели");
-  const [inspected, setInspected] = useState<Timepiece | null>(null);
-  const [inspectorSide, setInspectorSide] = useState<"dial" | "caseback">("dial");
+  const [activeId, setActiveId] = useState<string>(TIMEPIECES[0].id);
+  const [side, setSide] = useState<"dial" | "caseback">("dial");
+  const [loupe, setLoupe] = useState<{
+    active: boolean;
+    xPct: number;
+    yPct: number;
+    px: number;
+    py: number;
+  }>({ active: false, xPct: 50, yPct: 50, px: 0, py: 0 });
 
-  const filtered =
-    activeCategory === "Все модели"
-      ? TIMEPIECES
-      : TIMEPIECES.filter((w) => w.collection === activeCategory);
+  const current = TIMEPIECES.find((t) => t.id === activeId) || TIMEPIECES[0];
+  const activeImg = withBasePath(
+    side === "dial" ? current.image : current.casebackImage
+  );
 
-  const openInspector = (watch: Timepiece) => {
-    setInspectorSide("dial");
-    setInspected(watch);
+  // Extract numeric diameter in mm for live proportional silhouette ring
+  const numericDiameter = parseFloat(current.diameter) || 40;
+  const scalePercent = ((numericDiameter - 36) / (44 - 36)) * 30 + 68;
+
+  const handleMouseMove = (e: React.MouseEvent<HTMLDivElement>) => {
+    const rect = e.currentTarget.getBoundingClientRect();
+    const px = e.clientX - rect.left;
+    const py = e.clientY - rect.top;
+    const xPct = (px / rect.width) * 100;
+    const yPct = (py / rect.height) * 100;
+    setLoupe({ active: true, xPct, yPct, px, py });
   };
 
   return (
     <section
       id="collection"
-      className="bg-[#F5F1EA] text-[#0E1622] py-24 lg:py-32"
+      className="bg-[#FAF7F2] text-[#1B1815] py-24 lg:py-32"
     >
       <div className="max-w-[1440px] mx-auto px-6 sm:px-10 lg:px-16">
-        {/* Section Heading + Minimalist Underline Tabs */}
-        <div className="flex flex-col md:flex-row md:items-end justify-between gap-8 pb-12 border-b border-[#DDD5C7]">
-          <div className="max-w-xl">
-            <p className="text-xs uppercase tracking-[0.24em] text-[#1F4778] mb-3">
-              Избранные калибры
+        {/* Anthropic-Style Editorial Ledger Header */}
+        <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-8 pb-10 border-b border-[#DCD3C2]">
+          <div className="max-w-2xl">
+            <p className="text-xs uppercase tracking-[0.24em] text-[#B45E3B] mb-3 font-medium">
+              Акт III · Собрание мануфактуры
             </p>
-            <h2 className="font-editorial text-4xl sm:text-5xl leading-[1.08] font-normal">
-              Коллекция 2026 года
+            <h2 className="font-editorial text-4xl sm:text-5xl leading-[1.06] font-normal">
+              Монография четырех калибров
             </h2>
           </div>
 
-          <div
-            role="tablist"
-            aria-label="Фильтр коллекции"
-            className="flex flex-wrap items-center gap-7"
-          >
-            {CATEGORIES.map((cat) => {
-              const active = activeCategory === cat;
-              return (
+          <p className="text-sm text-[#5E564C] max-w-md leading-relaxed">
+            Наведите курсор на фотографию часов, чтобы включить 2,2-кратную
+            оптическую лупу часовщика, или переключитесь на прозрачную заднюю
+            крышку.
+          </p>
+        </div>
+
+        {/* Minimalist Reference Ledger Bar */}
+        <div
+          role="tablist"
+          aria-label="Выбор модели коллекции"
+          className="grid grid-cols-2 lg:grid-cols-4 border-b border-[#DCD3C2]"
+        >
+          {TIMEPIECES.map((item, idx) => {
+            const active = item.id === current.id;
+            return (
+              <button
+                key={item.id}
+                role="tab"
+                aria-selected={active}
+                type="button"
+                onClick={() => {
+                  setActiveId(item.id);
+                  setSide("dial");
+                }}
+                className={`relative text-left py-5 px-4 sm:px-6 transition-colors duration-300 border-r last:border-r-0 border-[#E6DDD0] cursor-pointer ${
+                  active
+                    ? "bg-[#FFFDF9]"
+                    : "bg-transparent hover:bg-[#F4EFE6]"
+                }`}
+              >
+                <span className="block text-[11px] uppercase tracking-[0.2em] text-[#B45E3B] tabular-nums mb-1">
+                  0{idx + 1} · {item.reference}
+                </span>
+                <span className="font-editorial text-xl sm:text-2xl text-[#1B1815] block leading-tight">
+                  {item.name}
+                </span>
+                <span className="block text-xs text-[#5E564C] mt-1 tabular-nums">
+                  {item.material} · {item.diameter}
+                </span>
+                {active && (
+                  <motion.span
+                    layoutId="monographActiveRule"
+                    transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
+                    className="absolute left-0 right-0 bottom-0 h-[2px] bg-[#B45E3B]"
+                  />
+                )}
+              </button>
+            );
+          })}
+        </div>
+
+        {/* Interactive Split Monograph Stage */}
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 pt-10 items-start">
+          {/* Left Stage: Studio Image + Interactive 2.2x Optical Watchmaker Loupe */}
+          <div className="lg:col-span-7 space-y-4">
+            <div className="flex items-center justify-between border-b border-[#E6DDD0] pb-3">
+              <div className="flex items-center gap-6">
                 <button
-                  key={cat}
-                  role="tab"
-                  aria-selected={active}
                   type="button"
-                  onClick={() => setActiveCategory(cat)}
-                  className={`relative pb-2.5 text-xs uppercase tracking-[0.2em] transition-colors duration-300 ${
-                    active
-                      ? "text-[#0E1622] font-medium"
-                      : "text-[#5C6674] hover:text-[#0E1622]"
+                  onClick={() => setSide("dial")}
+                  className={`text-xs uppercase tracking-[0.2em] pb-1 border-b transition-colors cursor-pointer ${
+                    side === "dial"
+                      ? "border-[#B45E3B] text-[#1B1815] font-medium"
+                      : "border-transparent text-[#5E564C] hover:text-[#1B1815]"
                   }`}
                 >
-                  {cat}
-                  {active && (
-                    <motion.span
-                      layoutId="collectionTabUnderline"
-                      transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
-                      className="absolute left-0 right-0 bottom-0 h-[1.5px] bg-[#1F4778]"
-                    />
-                  )}
+                  Циферблат
                 </button>
-              );
-            })}
+                <button
+                  type="button"
+                  onClick={() => setSide("caseback")}
+                  className={`text-xs uppercase tracking-[0.2em] pb-1 border-b transition-colors cursor-pointer ${
+                    side === "caseback"
+                      ? "border-[#B45E3B] text-[#1B1815] font-medium"
+                      : "border-transparent text-[#5E564C] hover:text-[#1B1815]"
+                  }`}
+                >
+                  Задняя крышка и механизм
+                </button>
+              </div>
+
+              <span className="hidden sm:inline-flex items-center gap-1.5 text-[11px] uppercase tracking-[0.18em] text-[#6B6155]">
+                <ZoomIn className="w-3.5 h-3.5 text-[#B45E3B]" />
+                Лупа 2.2x при наведении
+              </span>
+            </div>
+
+            <div
+              onMouseMove={handleMouseMove}
+              onMouseLeave={() =>
+                setLoupe((prev) => ({ ...prev, active: false }))
+              }
+              className="relative aspect-[4/3] w-full overflow-hidden bg-[#F1ECE2] border border-[#DCD3C2] cursor-crosshair"
+            >
+              <AnimatePresence mode="wait">
+                <motion.div
+                  key={`${current.id}-${side}`}
+                  initial={{ opacity: 0.4, scale: 1.02 }}
+                  animate={{ opacity: 1, scale: 1 }}
+                  exit={{ opacity: 0.4 }}
+                  transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
+                  className="w-full h-full"
+                >
+                  <Image
+                    src={activeImg}
+                    alt={`${current.name} (${side === "dial" ? "циферблат" : "механизм"})`}
+                    width={1200}
+                    height={900}
+                    sizes="(max-width: 1024px) 100vw, 56vw"
+                    className="w-full h-full object-cover"
+                  />
+                </motion.div>
+              </AnimatePresence>
+
+              {/* Optical Watchmaker Loupe Ring (appears strictly on pointer hover) */}
+              {loupe.active && (
+                <div
+                  aria-hidden="true"
+                  className="pointer-events-none hidden md:block absolute w-44 h-44 rounded-[50%] border-2 border-[#B45E3B] shadow-[0_14px_38px_rgba(27,24,21,0.22)]"
+                  style={{
+                    left: `${loupe.px - 88}px`,
+                    top: `${loupe.py - 88}px`,
+                    backgroundImage: `url(${activeImg})`,
+                    backgroundRepeat: "no-repeat",
+                    backgroundSize: "220% 220%",
+                    backgroundPosition: `${loupe.xPct}% ${loupe.yPct}%`,
+                  }}
+                />
+              )}
+            </div>
+
+            <p className="text-xs leading-relaxed text-[#5E564C]">
+              {side === "dial"
+                ? current.dialDescription
+                : `${current.caliber}: ${current.components} деталей, ${current.jewels} рубиновых камней, частота баланса ${current.frequency}`}
+            </p>
+          </div>
+
+          {/* Right Stage: Architectural Specification Dossier */}
+          <div className="lg:col-span-5 bg-[#FFFDF9] border border-[#DCD3C2] p-7 sm:p-10 space-y-7">
+            <div className="flex items-start justify-between gap-4 border-b border-[#E8E0D1] pb-5">
+              <div>
+                <p className="text-[11px] uppercase tracking-[0.22em] text-[#B45E3B] tabular-nums">
+                  Ref. {current.reference} · {current.collection}
+                </p>
+                <h3 className="font-editorial text-3xl sm:text-4xl mt-1.5 text-[#1B1815]">
+                  {current.name}
+                </h3>
+              </div>
+
+              {/* Proportional Case Diameter Scale Indicator */}
+              <div
+                className="shrink-0 flex flex-col items-center"
+                title={`Масштаб корпуса ${current.diameter}`}
+              >
+                <div className="w-14 h-14 flex items-center justify-center border border-[#E6DDD0] bg-[#FAF7F2]">
+                  <div
+                    className="border border-[#B45E3B] rounded-[50%] transition-all duration-500"
+                    style={{
+                      width: `${scalePercent}%`,
+                      height: `${scalePercent}%`,
+                    }}
+                  />
+                </div>
+                <span className="text-[10px] uppercase tracking-[0.16em] text-[#5E564C] mt-1.5 tabular-nums">
+                  {current.diameter}
+                </span>
+              </div>
+            </div>
+
+            <p className="text-sm leading-[1.75] text-[#4E463D] font-light">
+              {current.summary}
+            </p>
+
+            <dl className="divide-y divide-[#EDE6D8] border-t border-b border-[#EDE6D8] text-sm">
+              {[
+                ["Калибр", current.caliber],
+                ["Корпус", current.material],
+                ["Толщина профиля", current.thickness],
+                ["Частота баланса", current.frequency],
+                [
+                  "Механизм",
+                  `${current.components} деталей, ${current.jewels} камней`,
+                ],
+                ["Запас хода", current.powerReserve],
+                ["Ежегодный тираж", current.edition],
+              ].map(([k, v]) => (
+                <div
+                  key={k}
+                  className="py-2.5 flex items-baseline justify-between gap-4"
+                >
+                  <dt className="text-[#6B6155]">{k}</dt>
+                  <dd className="text-right text-[#1B1815] tabular-nums font-medium">
+                    {v}
+                  </dd>
+                </div>
+              ))}
+            </dl>
+
+            <div className="pt-1 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+              <div>
+                <span className="block text-[11px] uppercase tracking-[0.18em] text-[#6B6155]">
+                  Ориентир бутика
+                </span>
+                <span className="font-editorial text-2xl sm:text-3xl tabular-nums text-[#1B1815]">
+                  {current.priceRub}
+                </span>
+                <span className="ml-2 text-xs text-[#6B6155] tabular-nums">
+                  ({current.priceChf})
+                </span>
+              </div>
+
+              <a
+                href="#salons"
+                onClick={() => onSelectForViewing(current.name)}
+                className="inline-flex items-center justify-center gap-2 px-6 py-3.5 bg-[#1B1815] text-[#FAF7F2] text-xs uppercase tracking-[0.2em] hover:bg-[#B45E3B] transition-colors duration-300"
+              >
+                Заказать примерку
+                <ArrowUpRight className="w-3.5 h-3.5" />
+              </a>
+            </div>
           </div>
         </div>
-
-        {/* 2-Column Editorial Timepiece Gallery */}
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-x-10 lg:gap-x-14 gap-y-16 pt-14">
-          {filtered.map((watch, index) => (
-            <motion.article
-              key={watch.id}
-              initial={{ opacity: 0, y: 24 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, amount: 0.15 }}
-              transition={{
-                duration: 0.9,
-                delay: (index % 2) * 0.12,
-                ease: [0.22, 1, 0.36, 1],
-              }}
-              className="group flex flex-col"
-            >
-              {/* Clean Image Surface: Zero Overlays, Zero Pills, Pure Slow Zoom */}
-              <button
-                type="button"
-                onClick={() => openInspector(watch)}
-                className="relative w-full overflow-hidden bg-[#FAF8F4] aspect-[4/3] focus:outline-none text-left"
-              >
-                <Image
-                  src={withBasePath(watch.image)}
-                  alt={watch.name}
-                  width={1000}
-                  height={750}
-                  sizes="(max-width: 768px) 100vw, 45vw"
-                  className="w-full h-full object-cover transition-transform duration-[1100ms] ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-[1.035]"
-                />
-              </button>
-
-              <div className="pt-6 pb-4 border-b border-[#DDD5C7] flex-1 flex flex-col justify-between gap-5">
-                <div className="flex items-baseline justify-between gap-4">
-                  <div>
-                    <p className="text-[11px] uppercase tracking-[0.22em] text-[#5B6573] tabular-nums mb-1.5">
-                      Ref. {watch.reference} · {watch.material}
-                    </p>
-                    <h3 className="font-editorial text-2xl sm:text-3xl text-[#0E1622] font-normal">
-                      {watch.name}
-                    </h3>
-                  </div>
-                  <p className="text-sm sm:text-base text-[#0E1622] tabular-nums whitespace-nowrap">
-                    {watch.priceRub}
-                  </p>
-                </div>
-
-                <p className="text-sm leading-relaxed text-[#45505F] font-light">
-                  {watch.summary}
-                </p>
-
-                <div className="flex items-center justify-between pt-1 text-xs uppercase tracking-[0.18em]">
-                  <span className="text-[#5B6573] tabular-nums">
-                    {watch.diameter} · {watch.powerReserve}
-                  </span>
-                  <button
-                    type="button"
-                    onClick={() => openInspector(watch)}
-                    className="inline-flex items-center gap-1.5 text-[#1F4778] hover:text-[#0E1622] transition-colors"
-                  >
-                    Детали и калибр
-                    <ArrowUpRight className="w-3.5 h-3.5" />
-                  </button>
-                </div>
-              </div>
-            </motion.article>
-          ))}
-        </div>
       </div>
-
-      {/* Editorial Timepiece & Caseback Inspector Drawer */}
-      <AnimatePresence>
-        {inspected && (
-          <motion.div
-            role="dialog"
-            aria-modal="true"
-            aria-label={inspected.name}
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
-            transition={{ duration: 0.4 }}
-            className="fixed inset-0 z-50 bg-[#0D1520]/70 backdrop-blur-sm flex items-center justify-center p-4 sm:p-8"
-            onClick={() => setInspected(null)}
-          >
-            <motion.div
-              initial={{ opacity: 0, y: 24 }}
-              animate={{ opacity: 1, y: 0 }}
-              exit={{ opacity: 0, y: 16 }}
-              transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
-              onClick={(e) => e.stopPropagation()}
-              className="w-full max-w-5xl bg-[#FAF8F4] text-[#0E1622] border border-[#DDD5C7] overflow-hidden max-h-[90vh] overflow-y-auto"
-            >
-              <div className="grid grid-cols-1 lg:grid-cols-12">
-                {/* Left Visual Switcher: Dial vs Caseback */}
-                <div className="lg:col-span-6 bg-[#EDE7DC] flex flex-col justify-between p-6 sm:p-8">
-                  <div className="flex items-center gap-6 border-b border-[#D6CEC0] pb-3 mb-5">
-                    <button
-                      type="button"
-                      onClick={() => setInspectorSide("dial")}
-                      className={`text-xs uppercase tracking-[0.2em] pb-1 border-b transition-colors ${
-                        inspectorSide === "dial"
-                          ? "border-[#1F4778] text-[#0E1622] font-medium"
-                          : "border-transparent text-[#606A78]"
-                      }`}
-                    >
-                      Циферблат
-                    </button>
-                    <button
-                      type="button"
-                      onClick={() => setInspectorSide("caseback")}
-                      className={`text-xs uppercase tracking-[0.2em] pb-1 border-b transition-colors ${
-                        inspectorSide === "caseback"
-                          ? "border-[#1F4778] text-[#0E1622] font-medium"
-                          : "border-transparent text-[#606A78]"
-                      }`}
-                    >
-                      Задняя крышка и калибр
-                    </button>
-                  </div>
-
-                  <div className="relative aspect-[4/3] w-full overflow-hidden bg-[#F5F1EA]">
-                    <Image
-                      src={withBasePath(
-                        inspectorSide === "dial"
-                          ? inspected.image
-                          : inspected.casebackImage
-                      )}
-                      alt={
-                        inspectorSide === "dial"
-                          ? inspected.name
-                          : `${inspected.name}: вид калибра`
-                      }
-                      width={1000}
-                      height={750}
-                      className="w-full h-full object-cover"
-                    />
-                  </div>
-
-                  <p className="text-xs text-[#4E5968] mt-4 leading-relaxed">
-                    {inspectorSide === "dial"
-                      ? inspected.dialDescription
-                      : `${inspected.caliber} · ${inspected.components} деталей, ${inspected.jewels} рубиновых камней, частота ${inspected.frequency}`}
-                  </p>
-                </div>
-
-                {/* Right Technical Specifications */}
-                <div className="lg:col-span-6 p-6 sm:p-10 flex flex-col justify-between">
-                  <div>
-                    <div className="flex items-start justify-between gap-4">
-                      <div>
-                        <p className="text-[11px] uppercase tracking-[0.22em] text-[#1F4778] tabular-nums">
-                          Ref. {inspected.reference} · {inspected.collection}
-                        </p>
-                        <h3 className="font-editorial text-3xl sm:text-4xl mt-1">
-                          {inspected.name}
-                        </h3>
-                      </div>
-                      <button
-                        type="button"
-                        onClick={() => setInspected(null)}
-                        aria-label="Закрыть карточку"
-                        className="p-2 text-[#4E5968] hover:text-[#0E1622]"
-                      >
-                        <X className="w-5 h-5" />
-                      </button>
-                    </div>
-
-                    <p className="text-sm leading-relaxed text-[#3D4857] mt-4">
-                      {inspected.summary}
-                    </p>
-
-                    <dl className="mt-7 divide-y divide-[#E4DDD0] border-t border-b border-[#E4DDD0] text-sm">
-                      {[
-                        ["Калибр", inspected.caliber],
-                        ["Материал корпуса", inspected.material],
-                        [
-                          "Габариты",
-                          `${inspected.diameter} × ${inspected.thickness}`,
-                        ],
-                        ["Частота баланса", inspected.frequency],
-                        [
-                          "Конструкция",
-                          `${inspected.components} деталей, ${inspected.jewels} камней`,
-                        ],
-                        ["Запас хода", inspected.powerReserve],
-                        ["Годовая квота", inspected.edition],
-                      ].map(([k, v]) => (
-                        <div
-                          key={k}
-                          className="py-2.5 flex items-baseline justify-between gap-4"
-                        >
-                          <dt className="text-[#5E6877]">{k}</dt>
-                          <dd className="text-right text-[#0E1622] tabular-nums font-medium">
-                            {v}
-                          </dd>
-                        </div>
-                      ))}
-                    </dl>
-                  </div>
-
-                  <div className="pt-7 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-                    <div>
-                      <span className="block text-[11px] uppercase tracking-[0.18em] text-[#606A78]">
-                        Ориентир бутика
-                      </span>
-                      <span className="font-editorial text-2xl tabular-nums">
-                        {inspected.priceRub}
-                      </span>
-                      <span className="ml-2 text-xs text-[#5E6877] tabular-nums">
-                        ({inspected.priceChf})
-                      </span>
-                    </div>
-
-                    <a
-                      href="#salons"
-                      onClick={() => {
-                        onSelectForViewing(inspected.name);
-                        setInspected(null);
-                      }}
-                      className="inline-block text-center px-6 py-3.5 bg-[#1F4778] text-[#FAF8F4] text-xs uppercase tracking-[0.2em] hover:bg-[#143257] transition-colors"
-                    >
-                      Запросить просмотр
-                    </a>
-                  </div>
-                </div>
-              </div>
-            </motion.div>
-          </motion.div>
-        )}
-      </AnimatePresence>
     </section>
   );
 }

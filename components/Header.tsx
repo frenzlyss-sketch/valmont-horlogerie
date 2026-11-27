@@ -1,54 +1,38 @@
 "use client";
 
 import React, { useEffect, useState } from "react";
-import { Menu, X } from "lucide-react";
+import { Menu, X, Play, Pause } from "lucide-react";
 
 const NAV_LINKS = [
-  { href: "#collection", label: "Коллекция" },
-  { href: "#caliber-3d", label: "Калибр VF-09" },
+  { href: "#caliber-3d", label: "3D Калибр" },
+  { href: "#collection", label: "Монография" },
   { href: "#craftsmanship", label: "Мастерство" },
   { href: "#salons", label: "Салоны" },
 ];
 
-export default function Header() {
-  const [darkZone, setDarkZone] = useState(false);
+interface HeaderProps {
+  isFilmPlaying: boolean;
+  onToggleFilm: () => void;
+}
+
+export default function Header({ isFilmPlaying, onToggleFilm }: HeaderProps) {
   const [scrolled, setScrolled] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
 
   useEffect(() => {
-    const onScroll = () => {
-      setScrolled(window.scrollY > 24);
-    };
+    const onScroll = () => setScrolled(window.scrollY > 24);
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
-
-    const target = document.getElementById("caliber-3d");
-    let observer: IntersectionObserver | null = null;
-    if (target) {
-      observer = new IntersectionObserver(
-        ([entry]) => {
-          setDarkZone(entry.isIntersecting);
-        },
-        { rootMargin: "-10% 0px -80% 0px", threshold: 0.01 }
-      );
-      observer.observe(target);
-    }
-
-    return () => {
-      window.removeEventListener("scroll", onScroll);
-      observer?.disconnect();
-    };
+    return () => window.removeEventListener("scroll", onScroll);
   }, []);
-
-  const surfaceClass = darkZone
-    ? "bg-[#0D1520]/90 text-[#F6F8FB] border-[#1F2D42]"
-    : scrolled
-      ? "bg-[#F5F1EA]/92 text-[#0E1622] border-[#DDD5C7]"
-      : "bg-[#F5F1EA]/80 text-[#0E1622] border-transparent";
 
   return (
     <header
-      className={`sticky top-0 z-40 border-b backdrop-blur-md transition-colors duration-700 ${surfaceClass}`}
+      className={`sticky top-0 z-40 border-b backdrop-blur-md transition-colors duration-500 ${
+        scrolled
+          ? "bg-[#FAF7F2]/94 border-[#DCD3C2]"
+          : "bg-[#FAF7F2]/85 border-transparent"
+      } text-[#1B1815]`}
     >
       <div className="max-w-[1440px] mx-auto px-6 sm:px-10 lg:px-16 h-20 flex items-center justify-between gap-6">
         <a
@@ -58,44 +42,49 @@ export default function Header() {
           <span className="font-editorial text-xl sm:text-2xl tracking-[0.18em] font-medium whitespace-nowrap">
             VALMONT &amp; FILS
           </span>
-          <span
-            className={`text-[10px] uppercase tracking-[0.28em] mt-1 transition-colors duration-500 whitespace-nowrap ${
-              darkZone ? "text-[#8DAAD0]" : "text-[#4E5968]"
-            }`}
-          >
+          <span className="text-[10px] uppercase tracking-[0.28em] mt-1 text-[#5E564C] whitespace-nowrap">
             Fleurier · Depuis 1894
           </span>
         </a>
 
         <nav
           aria-label="Основная навигация"
-          className="hidden md:flex items-center gap-9"
+          className="hidden lg:flex items-center gap-9"
         >
           {NAV_LINKS.map((item) => (
             <a
               key={item.href}
               href={item.href}
-              className={`text-xs uppercase tracking-[0.2em] py-1 border-b border-transparent transition-all duration-500 whitespace-nowrap ${
-                darkZone
-                  ? "text-[#C5D1E0] hover:text-[#FAF8F4] hover:border-[#7FA5D6]"
-                  : "text-[#394554] hover:text-[#0E1622] hover:border-[#1F4778]"
-              }`}
+              className="text-xs uppercase tracking-[0.2em] py-1 text-[#5E564C] hover:text-[#1B1815] border-b border-transparent hover:border-[#B45E3B] transition-all duration-300 whitespace-nowrap"
             >
               {item.label}
             </a>
           ))}
         </nav>
 
-        <div className="hidden md:block">
-          <a
-            href="#salons"
-            className={`inline-block text-xs uppercase tracking-[0.18em] px-5 py-3 border transition-colors duration-500 whitespace-nowrap ${
-              darkZone
-                ? "border-[#7FA5D6] text-[#F6F8FB] hover:bg-[#1F4778]"
-                : "border-[#0E1622] text-[#0E1622] hover:bg-[#0E1622] hover:text-[#FAF8F4]"
+        <div className="hidden md:flex items-center gap-3">
+          <button
+            type="button"
+            onClick={onToggleFilm}
+            className={`inline-flex items-center gap-2 px-4 py-2.5 text-xs uppercase tracking-[0.18em] border transition-colors duration-300 whitespace-nowrap cursor-pointer ${
+              isFilmPlaying
+                ? "border-[#B45E3B] bg-[#B45E3B] text-[#FAF7F2]"
+                : "border-[#DCD3C2] bg-[#FFFDF9] text-[#1B1815] hover:border-[#B45E3B]"
             }`}
           >
-            Частный просмотр
+            {isFilmPlaying ? (
+              <Pause className="w-3.5 h-3.5" />
+            ) : (
+              <Play className="w-3.5 h-3.5 text-[#B45E3B]" />
+            )}
+            {isFilmPlaying ? "Пауза фильма" : "Режим фильма"}
+          </button>
+
+          <a
+            href="#salons"
+            className="inline-block text-xs uppercase tracking-[0.18em] px-5 py-2.5 border border-[#1B1815] text-[#1B1815] hover:bg-[#1B1815] hover:text-[#FAF7F2] transition-colors duration-300 whitespace-nowrap"
+          >
+            Частный визит
           </a>
         </div>
 
@@ -111,13 +100,7 @@ export default function Header() {
       </div>
 
       {mobileOpen && (
-        <div
-          className={`md:hidden border-t px-6 py-6 space-y-4 ${
-            darkZone
-              ? "bg-[#0D1520] border-[#1F2D42] text-[#F6F8FB]"
-              : "bg-[#F5F1EA] border-[#DDD5C7] text-[#0E1622]"
-          }`}
-        >
+        <div className="md:hidden border-t border-[#DCD3C2] bg-[#FAF7F2] px-6 py-6 space-y-4 text-[#1B1815]">
           {NAV_LINKS.map((item) => (
             <a
               key={item.href}
@@ -128,12 +111,22 @@ export default function Header() {
               {item.label}
             </a>
           ))}
+          <button
+            type="button"
+            onClick={() => {
+              onToggleFilm();
+              setMobileOpen(false);
+            }}
+            className="w-full text-center text-xs uppercase tracking-[0.2em] py-3 bg-[#B45E3B] text-[#FAF7F2]"
+          >
+            {isFilmPlaying ? "Остановить фильм" : "Смотреть как фильм"}
+          </button>
           <a
             href="#salons"
             onClick={() => setMobileOpen(false)}
-            className="block text-center text-xs uppercase tracking-[0.2em] py-3 border border-current mt-4"
+            className="block text-center text-xs uppercase tracking-[0.2em] py-3 border border-[#1B1815]"
           >
-            Частный просмотр
+            Частный визит
           </a>
         </div>
       )}

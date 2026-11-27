@@ -48,15 +48,15 @@ export default function CraftsmanshipChronicles() {
         if (copy) {
           gsap.fromTo(
             copy,
-            { opacity: 0.25, y: 28 },
+            { opacity: 0.3, y: 26 },
             {
               opacity: 1,
               y: 0,
-              duration: 1.2,
+              duration: 1.1,
               ease: "power3.out",
               scrollTrigger: {
                 trigger: row,
-                start: "top 80%",
+                start: "top 82%",
                 once: true,
               },
             }
@@ -72,20 +72,20 @@ export default function CraftsmanshipChronicles() {
     <section
       id="craftsmanship"
       ref={containerRef}
-      className="bg-[#FAF8F4] text-[#0E1622] py-24 lg:py-36 border-t border-[#DDD5C7]"
+      className="bg-[#FFFDF9] text-[#1B1815] py-24 lg:py-32 border-t border-[#DCD3C2]"
     >
       <div className="max-w-[1440px] mx-auto px-6 sm:px-10 lg:px-16">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 pb-16 border-b border-[#DDD5C7]">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 pb-16 border-b border-[#DCD3C2]">
           <div className="lg:col-span-6">
-            <p className="text-xs uppercase tracking-[0.24em] text-[#1F4778] mb-3">
-              Ателье во Флерье
+            <p className="text-xs uppercase tracking-[0.24em] text-[#B45E3B] mb-3 font-medium">
+              Акт IV · Ателье во Флерье
             </p>
             <h2 className="font-editorial text-4xl sm:text-5xl lg:text-[3.25rem] leading-[1.08] font-normal">
               Хроника ручной отделки
             </h2>
           </div>
           <div className="lg:col-span-6 flex items-end">
-            <p className="text-base leading-relaxed text-[#45505F] max-w-xl font-light">
+            <p className="text-base leading-relaxed text-[#5E564C] max-w-xl font-light">
               Скрытые от взгляда внутренние поверхности мостов и трибов в
               механизмах Valmont &amp; Fils обрабатываются с тем же усердием,
               что и циферблат. Ни одна деталь не покидает верстак без клейма
@@ -94,7 +94,7 @@ export default function CraftsmanshipChronicles() {
           </div>
         </div>
 
-        <div className="divide-y divide-[#E4DDD0]">
+        <div className="divide-y divide-[#E6DDD0]">
           {CRAFT_STAGES.map((stage, idx) => {
             const reversed = idx % 2 === 1;
             return (
@@ -103,7 +103,7 @@ export default function CraftsmanshipChronicles() {
                 className="craft-stage-row py-16 lg:py-24 grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-16 items-center"
               >
                 <div
-                  className={`lg:col-span-7 overflow-hidden bg-[#ECE6DA] aspect-[16/10] ${
+                  className={`lg:col-span-7 overflow-hidden bg-[#EFE9DE] border border-[#E6DDD0] aspect-[16/10] ${
                     reversed ? "lg:order-2" : "lg:order-1"
                   }`}
                 >
@@ -124,11 +124,11 @@ export default function CraftsmanshipChronicles() {
                     reversed ? "lg:order-1" : "lg:order-2"
                   }`}
                 >
-                  <div className="flex items-center justify-between border-b border-[#DDD5C7] pb-4">
-                    <span className="font-editorial text-2xl text-[#1F4778] tabular-nums">
+                  <div className="flex items-center justify-between border-b border-[#DCD3C2] pb-4">
+                    <span className="font-editorial text-2xl text-[#B45E3B] tabular-nums">
                       {stage.number}
                     </span>
-                    <span className="text-xs uppercase tracking-[0.2em] text-[#5B6573]">
+                    <span className="text-xs uppercase tracking-[0.2em] text-[#6B6155]">
                       {stage.subtitle}
                     </span>
                   </div>
@@ -137,15 +137,15 @@ export default function CraftsmanshipChronicles() {
                     {stage.title}
                   </h3>
 
-                  <p className="text-sm sm:text-base leading-[1.75] text-[#45505F] font-light">
+                  <p className="text-sm sm:text-base leading-[1.75] text-[#5E564C] font-light">
                     {stage.description}
                   </p>
 
                   <div className="pt-3 flex items-baseline gap-4">
-                    <span className="text-[11px] uppercase tracking-[0.2em] text-[#606A78]">
+                    <span className="text-[11px] uppercase tracking-[0.2em] text-[#6B6155]">
                       {stage.metricLabel}:
                     </span>
-                    <span className="font-editorial text-2xl text-[#0E1622] tabular-nums">
+                    <span className="font-editorial text-2xl text-[#1B1815] tabular-nums">
                       {stage.metricValue}
                     </span>
                   </div>

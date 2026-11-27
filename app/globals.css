@@ -1,27 +1,27 @@
 @import "tailwindcss";
 
 :root {
-  --limestone: #F5F1EA;
-  --alabaster: #FAF8F4;
-  --travertine: #DDD5C7;
-  --prussian: #0D1520;
-  --prussian-deep: #091019;
-  --ink: #0E1622;
-  --ink-muted: #4E5968;
-  --blued-steel: #1F4778;
-  --blued-steel-light: #7FA5D6;
-  --ruby: #8B2635;
-  --copper-hairline: #946346;
+  --ivory: #FAF7F2;
+  --travertine: #F1ECE2;
+  --alabaster: #FFFDF9;
+  --sand: #E6DDD0;
+  --hairline: #DCD3C2;
+  --ink: #1B1815;
+  --ink-muted: #5E564C;
+  --bronze: #B45E3B;
+  --bronze-deep: #8F4526;
+  --champagne: #A8844C;
+  --ruby: #8C2335;
 }
 
 html {
   scroll-behavior: smooth;
-  background-color: var(--limestone);
+  background-color: var(--ivory);
   color: var(--ink);
 }
 
 body {
-  background-color: var(--limestone);
+  background-color: var(--ivory);
   color: var(--ink);
   font-family: var(--font-manrope), "Manrope", -apple-system, BlinkMacSystemFont, sans-serif;
   text-rendering: optimizeLegibility;
@@ -37,13 +37,12 @@ body {
   font-variant-numeric: tabular-nums;
 }
 
-/* Custom subtle slow-motion Ken Burns and scroll reveal curves */
 @keyframes slowBreath {
   0% {
     transform: scale(1) translate3d(0, 0, 0);
   }
   50% {
-    transform: scale(1.045) translate3d(-0.5%, -0.4%, 0);
+    transform: scale(1.04) translate3d(-0.4%, -0.3%, 0);
   }
   100% {
     transform: scale(1) translate3d(0, 0, 0);
@@ -51,7 +50,7 @@ body {
 }
 
 .animate-slow-breath {
-  animation: slowBreath 24s cubic-bezier(0.37, 0, 0.63, 1) infinite;
+  animation: slowBreath 26s cubic-bezier(0.37, 0, 0.63, 1) infinite;
   will-change: transform;
 }
 
@@ -64,19 +63,18 @@ body {
   }
 }
 
-/* Editorial scrollbar styling */
 ::-webkit-scrollbar {
   width: 6px;
 }
 
 ::-webkit-scrollbar-track {
-  background: var(--limestone);
+  background: var(--travertine);
 }
 
 ::-webkit-scrollbar-thumb {
-  background: #B8AE9E;
+  background: #C4B9A6;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: var(--blued-steel);
+  background: var(--bronze);
 }
