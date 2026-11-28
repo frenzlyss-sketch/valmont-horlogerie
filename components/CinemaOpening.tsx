@@ -2,12 +2,14 @@
 
 import React, { useEffect, useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
+import type { Lang } from "@/data/watches";
 
 interface CinemaOpeningProps {
+  lang: Lang;
   onComplete: () => void;
 }
 
-export default function CinemaOpening({ onComplete }: CinemaOpeningProps) {
+export default function CinemaOpening({ lang, onComplete }: CinemaOpeningProps) {
   const [visible, setVisible] = useState(true);
   const [phase, setPhase] = useState<"winding" | "parting">("winding");
 
@@ -140,7 +142,7 @@ export default function CinemaOpening({ onComplete }: CinemaOpeningProps) {
             }}
             className="relative z-10 mt-10 text-[11px] uppercase tracking-[0.22em] text-[#665C50] hover:text-[#161412] transition-colors cursor-pointer"
           >
-            Войти
+            {lang === "en" ? "Enter" : "Войти"}
           </button>
         </motion.div>
       )}

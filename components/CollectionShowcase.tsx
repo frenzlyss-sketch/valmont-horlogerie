@@ -10,20 +10,23 @@ import {
   useTransform,
 } from "framer-motion";
 import { ArrowUpRight, X } from "lucide-react";
-import { TIMEPIECES, type Timepiece } from "@/data/watches";
+import { getTimepieces, type Lang, type Timepiece } from "@/data/watches";
 import { withBasePath } from "@/lib/assets";
 
 interface CollectionShowcaseProps {
+  lang: Lang;
   onSelectForViewing: (referenceName: string) => void;
 }
 
 function ParallaxTiltCard({
   watch,
   index,
+  lang,
   onInspect,
 }: {
   watch: Timepiece;
   index: number;
+  lang: Lang;
   onInspect: (w: Timepiece) => void;
 }) {
   const [tilt, setTilt] = useState({ rx: 0, ry: 0 });
@@ -91,7 +94,7 @@ function ParallaxTiltCard({
         onClick={() => onInspect(watch)}
         className="inline-flex items-center gap-2 text-xs uppercase tracking-[0.2em] text-[#11100E] hover:text-[#C45C39] transition-colors cursor-pointer"
       >
-        Рассмотреть калибр
+        {lang === "en" ? "Inspect Calibre" : "Рассмотреть калибр"}
         <ArrowUpRight className="w-3.5 h-3.5" />
       </button>
     </motion.article>
@@ -99,8 +102,10 @@ function ParallaxTiltCard({
 }
 
 export default function CollectionShowcase({
+  lang,
   onSelectForViewing,
 }: CollectionShowcaseProps) {
+  const timepieces = getTimepieces(lang);
   const galleryRef = useRef<HTMLDivElement | null>(null);
   const [inspected, setInspected] = useState<Timepiece | null>(null);
   const [inspectorSide, setInspectorSide] = useState<"dial" | "caseback">(
@@ -131,8 +136,8 @@ export default function CollectionShowcase({
       )
     : "";
 
-  const leftWatches = TIMEPIECES.filter((_, i) => i % 2 === 0);
-  const rightWatches = TIMEPIECES.filter((_, i) => i % 2 === 1);
+  const leftWatches = timepieces.filter((_, i) => i % 2 === 0);
+  const rightWatches = timepieces.filter((_, i) => i % 2 === 1);
 
   return (
     <section
@@ -159,7 +164,11 @@ export default function CollectionShowcase({
             >
               <Image
                 src={macroSrc}
-                alt="Макросъемка турбийона и гильоше Valmont & Fils"
+                alt={
+                  lang === "en"
+                    ? "Macro view of Valmont & Fils tourbillon cage and guilloche dial"
+                    : "Макросъемка турбийона и гильоше Valmont & Fils"
+                }
                 width={1280}
                 height={853}
                 sizes="(max-width: 1024px) 100vw, 58vw"
@@ -175,15 +184,17 @@ export default function CollectionShowcase({
 
           <div className="lg:col-span-5 p-8 sm:p-12 lg:p-14 space-y-6">
             <p className="text-xs uppercase tracking-[0.26em] text-[#C45C39] font-medium">
-              Оптическое созерцание
+              {lang === "en" ? "Optical Loupe" : "Оптическое созерцание"}
             </p>
             <h2 className="font-editorial text-4xl sm:text-5xl leading-[1.04] font-normal text-[#FAF7F2]">
-              Свет под десятикратной лупой
+              {lang === "en"
+                ? "Light under ten-power magnification"
+                : "Свет под десятикратной лупой"}
             </h2>
             <p className="text-sm sm:text-base leading-[1.78] text-[#B8AFA2] font-light">
-              Проведите взглядом по каретке турбийона: наведите на кадр, чтобы
-              приблизить зеркальную фаску каждого винта и ручную гравировку
-              мостов.
+              {lang === "en"
+                ? "Sweep across the tourbillon carriage: hover over the frame to inspect every mirror-beveled screw head and hand-engraved bridge."
+                : "Проведите взглядом по каретке турбийона: наведите на кадр, чтобы приблизить зеркальную фаску каждого винта и ручную гравировку мостов."}
             </p>
           </div>
         </div>
@@ -191,10 +202,10 @@ export default function CollectionShowcase({
         {/* Staggered Opposing-Parallax 4-Piece Gallery */}
         <div className="pb-12">
           <p className="text-xs uppercase tracking-[0.26em] text-[#C45C39] mb-3 font-medium">
-            Собрание 2026 года
+            {lang === "en" ? "2026 Haute Horlogerie Collection" : "Собрание 2026 года"}
           </p>
           <h2 className="font-editorial text-4xl sm:text-6xl leading-[1.02] font-normal max-w-3xl text-[#11100E]">
-            Четыре истории о точности
+            {lang === "en" ? "Four essays on precision" : "Четыре истории о точности"}
           </h2>
         </div>
 
@@ -208,6 +219,7 @@ export default function CollectionShowcase({
                 key={w.id}
                 watch={w}
                 index={i * 2}
+                lang={lang}
                 onInspect={(item) => {
                   setInspectorSide("dial");
                   setInspected(item);
@@ -225,6 +237,7 @@ export default function CollectionShowcase({
                 key={w.id}
                 watch={w}
                 index={i * 2 + 1}
+                lang={lang}
                 onInspect={(item) => {
                   setInspectorSide("dial");
                   setInspected(item);
@@ -269,7 +282,7 @@ export default function CollectionShowcase({
                           : "border-transparent text-[#665C50]"
                       }`}
                     >
-                      Циферблат
+                      {lang === "en" ? "Dial Side" : "Циферблат"}
                     </button>
                     <button
                       type="button"
@@ -280,7 +293,9 @@ export default function CollectionShowcase({
                           : "border-transparent text-[#665C50]"
                       }`}
                     >
-                      Задняя крышка и калибр
+                      {lang === "en"
+                        ? "Caseback & Calibre"
+                        : "Задняя крышка и калибр"}
                     </button>
                   </div>
 
@@ -297,6 +312,8 @@ export default function CollectionShowcase({
                   <p className="text-xs text-[#5E5449] mt-4 leading-relaxed">
                     {inspectorSide === "dial"
                       ? inspected.dialDescription
+                      : lang === "en"
+                      ? `${inspected.caliber} · ${inspected.components} parts, ${inspected.jewels} ruby jewels, ${inspected.frequency}`
                       : `${inspected.caliber} · ${inspected.components} деталей, ${inspected.jewels} рубиновых камней, частота ${inspected.frequency}`}
                   </p>
                 </div>
@@ -315,7 +332,9 @@ export default function CollectionShowcase({
                       <button
                         type="button"
                         onClick={() => setInspected(null)}
-                        aria-label="Закрыть карточку"
+                        aria-label={
+                          lang === "en" ? "Close dossier" : "Закрыть карточку"
+                        }
                         className="p-2 text-[#665C50] hover:text-[#11100E] cursor-pointer"
                       >
                         <X className="w-5 h-5" />
@@ -328,19 +347,33 @@ export default function CollectionShowcase({
 
                     <dl className="mt-7 divide-y divide-[#EAE2D3] border-t border-b border-[#EAE2D3] text-sm">
                       {[
-                        ["Калибр", inspected.caliber],
-                        ["Материал корпуса", inspected.material],
+                        [lang === "en" ? "Calibre" : "Калибр", inspected.caliber],
                         [
-                          "Габариты",
+                          lang === "en" ? "Case Material" : "Материал корпуса",
+                          inspected.material,
+                        ],
+                        [
+                          lang === "en" ? "Dimensions" : "Габариты",
                           `${inspected.diameter} × ${inspected.thickness}`,
                         ],
-                        ["Частота баланса", inspected.frequency],
                         [
-                          "Конструкция",
-                          `${inspected.components} деталей, ${inspected.jewels} камней`,
+                          lang === "en" ? "Balance Frequency" : "Частота баланса",
+                          inspected.frequency,
                         ],
-                        ["Запас хода", inspected.powerReserve],
-                        ["Годовая квота", inspected.edition],
+                        [
+                          lang === "en" ? "Architecture" : "Конструкция",
+                          lang === "en"
+                            ? `${inspected.components} parts, ${inspected.jewels} jewels`
+                            : `${inspected.components} деталей, ${inspected.jewels} камней`,
+                        ],
+                        [
+                          lang === "en" ? "Power Reserve" : "Запас хода",
+                          inspected.powerReserve,
+                        ],
+                        [
+                          lang === "en" ? "Annual Allocation" : "Годовая квота",
+                          inspected.edition,
+                        ],
                       ].map(([k, v]) => (
                         <div
                           key={k}
@@ -358,7 +391,7 @@ export default function CollectionShowcase({
                   <div className="pt-7 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
                     <div>
                       <span className="block text-[11px] uppercase tracking-[0.18em] text-[#6B6155]">
-                        Ориентир бутика
+                        {lang === "en" ? "Boutique Allocation" : "Ориентир бутика"}
                       </span>
                       <span className="font-editorial text-2xl tabular-nums">
                         {inspected.priceRub}
@@ -376,7 +409,7 @@ export default function CollectionShowcase({
                       }}
                       className="inline-block text-center px-6 py-3.5 bg-[#11100E] text-[#FAF7F2] text-xs uppercase tracking-[0.2em] hover:bg-[#C45C39] transition-colors"
                     >
-                      Запросить просмотр
+                      {lang === "en" ? "Request Viewing" : "Запросить просмотр"}
                     </a>
                   </div>
                 </div>

@@ -5,21 +5,34 @@ import Image from "next/image";
 import { motion, useScroll, useSpring, useTransform } from "framer-motion";
 import { ArrowDown } from "lucide-react";
 import { withBasePath } from "@/lib/assets";
+import type { Lang } from "@/data/watches";
 
-const RIBBON_STATEMENTS = [
-  "Мануфактура Флерье",
-  "Калибр VF-09",
-  "314 деталей ручной сборки",
-  "28 800 полуколебаний в час",
-  "Платина 950 и золото 5N",
-  "Двойная сборка механизма",
-];
+const RIBBON_STATEMENTS_BY_LANG: Record<Lang, string[]> = {
+  ru: [
+    "Мануфактура Флерье",
+    "Калибр VF-09",
+    "314 деталей ручной сборки",
+    "28 800 полуколебаний в час",
+    "Платина 950 и золото 5N",
+    "Двойная сборка механизма",
+  ],
+  en: [
+    "Fleurier Manufacture",
+    "Calibre VF-09",
+    "314 Hand-Finished Parts",
+    "28,800 Vibrations Per Hour",
+    "Platinum 950 & 5N Rose Gold",
+    "Double Movement Assembly",
+  ],
+};
 
 interface SlowMotionHeroProps {
+  lang: Lang;
   introDone: boolean;
 }
 
-export default function SlowMotionHero({ introDone }: SlowMotionHeroProps) {
+export default function SlowMotionHero({ lang, introDone }: SlowMotionHeroProps) {
+  const ribbonStatements = RIBBON_STATEMENTS_BY_LANG[lang];
   const heroRef = useRef<HTMLElement | null>(null);
   const { scrollYProgress } = useScroll({
     target: heroRef,
@@ -75,7 +88,9 @@ export default function SlowMotionHero({ introDone }: SlowMotionHeroProps) {
               transition={{ duration: 1.0, delay: 0.08, ease: [0.22, 1, 0.36, 1] }}
               className="font-editorial text-[3.15rem] sm:text-[4.5rem] lg:text-[5.5rem] leading-[0.98] font-normal tracking-[-0.02em] text-[#11100E]"
             >
-              Тишина, измеренная в долях секунды
+              {lang === "en"
+                ? "Silence measured in fractions of a second"
+                : "Тишина, измеренная в долях секунды"}
             </motion.h1>
 
             <motion.p
@@ -84,9 +99,9 @@ export default function SlowMotionHero({ introDone }: SlowMotionHeroProps) {
               transition={{ duration: 0.95, delay: 0.18, ease: [0.22, 1, 0.36, 1] }}
               className="text-base sm:text-lg leading-[1.75] text-[#5B5247] max-w-xl font-light"
             >
-              В сердце швейцарского Флерье девять месяцев ручной полировки
-              превращают платину 950 и невесомую титановую каретку в живое
-              дыхание механического времени.
+              {lang === "en"
+                ? "In the Swiss valley of Fleurier, nine months of patient hand-beveling shape solid Platinum 950 and a weightless titanium cage into living mechanical time."
+                : "В сердце швейцарского Флерье девять месяцев ручной полировки превращают платину 950 и невесомую титановую каретку в живое дыхание механического времени."}
             </motion.p>
 
             <motion.div
@@ -99,7 +114,7 @@ export default function SlowMotionHero({ introDone }: SlowMotionHeroProps) {
                 href="#caliber-3d"
                 className="inline-flex items-center gap-3 px-8 py-4 bg-[#11100E] text-[#F6F1E7] text-xs uppercase tracking-[0.22em] hover:bg-[#C45C39] transition-colors duration-500"
               >
-                Войти в механизм
+                {lang === "en" ? "Enter the Movement" : "Войти в механизм"}
                 <ArrowDown className="w-3.5 h-3.5" />
               </a>
 
@@ -107,7 +122,7 @@ export default function SlowMotionHero({ introDone }: SlowMotionHeroProps) {
                 href="#collection"
                 className="text-xs uppercase tracking-[0.22em] text-[#11100E] py-2 border-b border-[#11100E] hover:border-[#C45C39] hover:text-[#C45C39] transition-colors duration-400"
               >
-                Четыре калибра
+                {lang === "en" ? "Four Calibres" : "Четыре калибра"}
               </a>
             </motion.div>
           </motion.div>
@@ -126,7 +141,11 @@ export default function SlowMotionHero({ introDone }: SlowMotionHeroProps) {
               >
                 <Image
                   src={withBasePath("/images/hero-tourbillon.webp")}
-                  alt="Часы Valmont & Fils Tourbillon Souverain на блоке теплого известняка"
+                  alt={
+                    lang === "en"
+                      ? "Valmont & Fils Tourbillon Souverain resting on warm limestone"
+                      : "Часы Valmont & Fils Tourbillon Souverain на блоке теплого известняка"
+                  }
                   width={1376}
                   height={768}
                   priority
@@ -147,7 +166,7 @@ export default function SlowMotionHero({ introDone }: SlowMotionHeroProps) {
           transition={{ duration: 48, repeat: Infinity, ease: "linear" }}
           className="flex items-center whitespace-nowrap w-max"
         >
-          {[...RIBBON_STATEMENTS, ...RIBBON_STATEMENTS].map((item, idx) => (
+          {[...ribbonStatements, ...ribbonStatements].map((item, idx) => (
             <span
               key={`${item}-${idx}`}
               className="font-editorial text-lg sm:text-xl tracking-[0.06em] text-[#EFE8DA] flex items-center"

@@ -2,17 +2,32 @@
 
 import React, { useEffect, useState } from "react";
 import { Menu, X } from "lucide-react";
+import type { Lang } from "@/data/watches";
 
-const NAV_LINKS = [
-  { href: "#caliber-3d", label: "Механика 3D" },
-  { href: "#collection", label: "Коллекция" },
-  { href: "#craftsmanship", label: "Ремесло" },
-  { href: "#salons", label: "Салоны" },
-];
+const NAV_LINKS_BY_LANG: Record<Lang, { href: string; label: string }[]> = {
+  ru: [
+    { href: "#caliber-3d", label: "Механика 3D" },
+    { href: "#collection", label: "Коллекция" },
+    { href: "#craftsmanship", label: "Ремесло" },
+    { href: "#salons", label: "Салоны" },
+  ],
+  en: [
+    { href: "#caliber-3d", label: "3D Calibre" },
+    { href: "#collection", label: "Collection" },
+    { href: "#craftsmanship", label: "Craftsmanship" },
+    { href: "#salons", label: "Salons" },
+  ],
+};
 
-export default function Header() {
+interface HeaderProps {
+  lang: Lang;
+  onChangeLang: (lang: Lang) => void;
+}
+
+export default function Header({ lang, onChangeLang }: HeaderProps) {
   const [scrolled, setScrolled] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
+  const navLinks = NAV_LINKS_BY_LANG[lang];
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 36);
@@ -43,10 +58,10 @@ export default function Header() {
         </a>
 
         <nav
-          aria-label="Основная навигация"
+          aria-label={lang === "en" ? "Primary navigation" : "Основная навигация"}
           className="hidden md:flex items-center gap-10"
         >
-          {NAV_LINKS.map((item) => (
+          {navLinks.map((item) => (
             <a
               key={item.href}
               href={item.href}
@@ -57,19 +72,49 @@ export default function Header() {
           ))}
         </nav>
 
-        <div className="hidden md:block">
+        <div className="hidden md:flex items-center gap-5">
+          <div
+            role="group"
+            aria-label="Language selector"
+            className="inline-flex items-center gap-2 text-xs uppercase tracking-[0.18em] text-[#665C50]"
+          >
+            <button
+              type="button"
+              onClick={() => onChangeLang("ru")}
+              className={`cursor-pointer transition-colors ${
+                lang === "ru"
+                  ? "text-[#161412] font-semibold border-b border-[#C45C39]"
+                  : "hover:text-[#161412]"
+              }`}
+            >
+              RU
+            </button>
+            <span className="text-[#C7BCA8]">/</span>
+            <button
+              type="button"
+              onClick={() => onChangeLang("en")}
+              className={`cursor-pointer transition-colors ${
+                lang === "en"
+                  ? "text-[#161412] font-semibold border-b border-[#C45C39]"
+                  : "hover:text-[#161412]"
+              }`}
+            >
+              EN
+            </button>
+          </div>
+
           <a
             href="#salons"
             className="inline-block text-xs uppercase tracking-[0.2em] px-6 py-3 bg-[#161412] text-[#F6F1E7] hover:bg-[#C45C39] transition-colors duration-400 whitespace-nowrap"
           >
-            Частный визит
+            {lang === "en" ? "Private Viewing" : "Частный визит"}
           </a>
         </div>
 
         <button
           type="button"
           onClick={() => setMobileOpen((prev) => !prev)}
-          aria-label="Открыть меню"
+          aria-label={lang === "en" ? "Open menu" : "Открыть меню"}
           aria-expanded={mobileOpen}
           className="md:hidden p-2 focus:outline-none"
         >
@@ -79,7 +124,7 @@ export default function Header() {
 
       {mobileOpen && (
         <div className="md:hidden border-t border-[#DDD4C2] bg-[#F6F1E7] px-6 py-6 space-y-4 text-[#161412]">
-          {NAV_LINKS.map((item) => (
+          {navLinks.map((item) => (
             <a
               key={item.href}
               href={item.href}
@@ -89,12 +134,34 @@ export default function Header() {
               {item.label}
             </a>
           ))}
+          <div className="flex items-center gap-4 pt-2 pb-1 text-xs uppercase tracking-[0.2em]">
+            <button
+              type="button"
+              onClick={() => {
+                onChangeLang("ru");
+                setMobileOpen(false);
+              }}
+              className={lang === "ru" ? "font-semibold text-[#C45C39]" : "text-[#665C50]"}
+            >
+              RU
+            </button>
+            <button
+              type="button"
+              onClick={() => {
+                onChangeLang("en");
+                setMobileOpen(false);
+              }}
+              className={lang === "en" ? "font-semibold text-[#C45C39]" : "text-[#665C50]"}
+            >
+              EN
+            </button>
+          </div>
           <a
             href="#salons"
             onClick={() => setMobileOpen(false)}
             className="block text-center text-xs uppercase tracking-[0.2em] py-3 bg-[#161412] text-[#F6F1E7]"
           >
-            Частный визит
+            {lang === "en" ? "Private Viewing" : "Частный визит"}
           </a>
         </div>
       )}

@@ -4,11 +4,12 @@ import React, { useEffect, useRef } from "react";
 import Image from "next/image";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
-import { CRAFT_STAGES } from "@/data/watches";
+import { getCraftStages, type Lang } from "@/data/watches";
 import { withBasePath } from "@/lib/assets";
 
-export default function CraftsmanshipChronicles() {
+export default function CraftsmanshipChronicles({ lang }: { lang: Lang }) {
   const containerRef = useRef<HTMLElement | null>(null);
+  const craftStages = getCraftStages(lang);
 
   useEffect(() => {
     gsap.registerPlugin(ScrollTrigger);
@@ -78,24 +79,25 @@ export default function CraftsmanshipChronicles() {
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 pb-16 border-b border-[#DCD3C2]">
           <div className="lg:col-span-6">
             <p className="text-xs uppercase tracking-[0.26em] text-[#C45C39] mb-3 font-medium">
-              Ателье во Флерье
+              {lang === "en" ? "Atelier in Fleurier" : "Ателье во Флерье"}
             </p>
             <h2 className="font-editorial text-4xl sm:text-5xl lg:text-[3.5rem] leading-[1.05] font-normal">
-              Хроника ручной отделки
+              {lang === "en"
+                ? "Chronicles of Hand Finishing"
+                : "Хроника ручной отделки"}
             </h2>
           </div>
           <div className="lg:col-span-6 flex items-end">
             <p className="text-base leading-relaxed text-[#5B5247] max-w-xl font-light">
-              Скрытые от взгляда внутренние поверхности мостов и трибов в
-              механизмах Valmont &amp; Fils обрабатываются с тем же усердием,
-              что и циферблат. Ни одна деталь не покидает верстак без клейма
-              мастера.
+              {lang === "en"
+                ? "Hidden surfaces inside bridges and pinions receive the exact same hand decoration as the dial side. No component leaves the watchmaker's bench without a personal hallmarked finish."
+                : "Скрытые от взгляда внутренние поверхности мостов и трибов в механизмах Valmont & Fils обрабатываются с тем же усердием, что и циферблат. Ни одна деталь не покидает верстак без клейма мастера."}
             </p>
           </div>
         </div>
 
         <div className="divide-y divide-[#E6DDD0]">
-          {CRAFT_STAGES.map((stage, idx) => {
+          {craftStages.map((stage, idx) => {
             const reversed = idx % 2 === 1;
             return (
               <div

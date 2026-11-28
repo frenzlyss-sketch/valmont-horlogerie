@@ -2,18 +2,22 @@
 
 import React, { useState } from "react";
 import { Check, MapPin } from "lucide-react";
-import { SALONS, TIMEPIECES } from "@/data/watches";
+import { getSalons, getTimepieces, type Lang } from "@/data/watches";
 
 interface SalonConciergeProps {
+  lang: Lang;
   selectedModel: string;
   onChangeModel: (name: string) => void;
 }
 
 export default function SalonConcierge({
+  lang,
   selectedModel,
   onChangeModel,
 }: SalonConciergeProps) {
-  const [selectedSalon, setSelectedSalon] = useState<string>(SALONS[0].city);
+  const salons = getSalons(lang);
+  const timepieces = getTimepieces(lang);
+  const [selectedSalon, setSelectedSalon] = useState<string>(salons[0].city);
   const [guestName, setGuestName] = useState("");
   const [guestContact, setGuestContact] = useState("");
   const [preferredDate, setPreferredDate] = useState("2026-12-12");
@@ -36,20 +40,22 @@ export default function SalonConcierge({
           <div className="lg:col-span-5 space-y-10">
             <div>
               <p className="text-xs uppercase tracking-[0.26em] text-[#C45C39] mb-3 font-medium">
-                Частная аллокация
+                {lang === "en" ? "Private Allocation" : "Частная аллокация"}
               </p>
               <h2 className="font-editorial text-4xl sm:text-5xl leading-[1.06] font-normal">
-                Салоны и запись на просмотр
+                {lang === "en"
+                  ? "Salons & Private Viewings"
+                  : "Салоны и запись на просмотр"}
               </h2>
               <p className="text-sm sm:text-base leading-relaxed text-[#5B5247] mt-4 font-light">
-                Годовой выпуск мануфактуры ограничен сорока одним экземпляром.
-                Личная презентация калибра и примерка проходят за закрытыми
-                дверями при участии старшего часового эксперта.
+                {lang === "en"
+                  ? "Annual production at the Fleurier manufacture is strictly capped at forty-one pieces. Private calibre presentations are hosted behind closed doors with a senior horological specialist."
+                  : "Годовой выпуск мануфактуры ограничен сорока одним экземпляром. Личная презентация калибра и примерка проходят за закрытыми дверями при участии старшего часового эксперта."}
               </p>
             </div>
 
             <div className="divide-y divide-[#DCD3C2] border-t border-b border-[#DCD3C2]">
-              {SALONS.map((salon) => (
+              {salons.map((salon) => (
                 <div key={salon.city} className="py-5 space-y-1.5">
                   <div className="flex items-baseline justify-between gap-4">
                     <h3 className="font-editorial text-2xl text-[#161412]">
@@ -77,22 +83,46 @@ export default function SalonConcierge({
               <div className="h-full flex flex-col justify-center space-y-6 py-8">
                 <div className="inline-flex items-center gap-2 text-xs uppercase tracking-[0.22em] text-[#C45C39]">
                   <Check className="w-4 h-4" />
-                  Заявка зарегистрирована в реестре бутика
+                  {lang === "en"
+                    ? "Request recorded in the boutique register"
+                    : "Заявка зарегистрирована в реестре бутика"}
                 </div>
                 <h3 className="font-editorial text-3xl sm:text-4xl text-[#161412]">
-                  Персональное досье {submittedDossier}
+                  {lang === "en"
+                    ? `Private Dossier ${submittedDossier}`
+                    : `Персональное досье ${submittedDossier}`}
                 </h3>
                 <p className="text-sm sm:text-base leading-relaxed text-[#5B5247] max-w-lg">
-                  Уважаемый {guestName}, ваш запрос на закрытый просмотр модели{" "}
-                  <span className="text-[#161412] font-medium">
-                    {selectedModel}
-                  </span>{" "}
-                  в салоне{" "}
-                  <span className="text-[#161412] font-medium">
-                    {selectedSalon}
-                  </span>{" "}
-                  ({preferredDate}) передан директору салона. Консьерж свяжется
-                  с вами по контакту {guestContact} в течение двух часов.
+                  {lang === "en" ? (
+                    <>
+                      Dear {guestName}, your private viewing request for{" "}
+                      <span className="text-[#161412] font-medium">
+                        {selectedModel}
+                      </span>{" "}
+                      at{" "}
+                      <span className="text-[#161412] font-medium">
+                        {selectedSalon}
+                      </span>{" "}
+                      ({preferredDate}) has been assigned to our salon director.
+                      Our concierge will reach you at {guestContact} within two
+                      hours.
+                    </>
+                  ) : (
+                    <>
+                      Уважаемый {guestName}, ваш запрос на закрытый просмотр
+                      модели{" "}
+                      <span className="text-[#161412] font-medium">
+                        {selectedModel}
+                      </span>{" "}
+                      в салоне{" "}
+                      <span className="text-[#161412] font-medium">
+                        {selectedSalon}
+                      </span>{" "}
+                      ({preferredDate}) передан директору салона. Консьерж
+                      свяжется с вами по контакту {guestContact} в течение двух
+                      часов.
+                    </>
+                  )}
                 </p>
                 <div>
                   <button
@@ -104,7 +134,9 @@ export default function SalonConcierge({
                     }}
                     className="px-6 py-3 border border-[#161412] text-xs uppercase tracking-[0.2em] hover:bg-[#161412] hover:text-[#FAF7F2] transition-colors cursor-pointer"
                   >
-                    Оформить еще один запрос
+                    {lang === "en"
+                      ? "Submit another request"
+                      : "Оформить еще один запрос"}
                   </button>
                 </div>
               </div>
@@ -112,10 +144,14 @@ export default function SalonConcierge({
               <form onSubmit={handleSubmit} className="space-y-6">
                 <div className="border-b border-[#E6DDD0] pb-4">
                   <p className="text-[11px] uppercase tracking-[0.22em] text-[#6B6155]">
-                    Консьерж-служба Valmont &amp; Fils
+                    {lang === "en"
+                      ? "Valmont & Fils Private Concierge"
+                      : "Консьерж-служба Valmont & Fils"}
                   </p>
                   <h3 className="font-editorial text-3xl mt-1">
-                    Запросить индивидуальный просмотр
+                    {lang === "en"
+                      ? "Request a Private Presentation"
+                      : "Запросить индивидуальный просмотр"}
                   </h3>
                 </div>
 
@@ -125,7 +161,7 @@ export default function SalonConcierge({
                       htmlFor="model-select"
                       className="block text-[11px] uppercase tracking-[0.2em] text-[#6B6155] mb-2"
                     >
-                      Интересующий калибр
+                      {lang === "en" ? "Reference of Interest" : "Интересующий калибр"}
                     </label>
                     <select
                       id="model-select"
@@ -133,7 +169,7 @@ export default function SalonConcierge({
                       onChange={(e) => onChangeModel(e.target.value)}
                       className="w-full bg-[#FAF7F2] border border-[#D4CBB8] px-4 py-3 text-sm text-[#161412] focus:outline-none focus:border-[#C45C39]"
                     >
-                      {TIMEPIECES.map((w) => (
+                      {timepieces.map((w) => (
                         <option key={w.id} value={w.name}>
                           {w.name} ({w.reference})
                         </option>
@@ -146,7 +182,7 @@ export default function SalonConcierge({
                       htmlFor="salon-select"
                       className="block text-[11px] uppercase tracking-[0.2em] text-[#6B6155] mb-2"
                     >
-                      Салон презентации
+                      {lang === "en" ? "Preferred Salon" : "Салон презентации"}
                     </label>
                     <select
                       id="salon-select"
@@ -154,7 +190,7 @@ export default function SalonConcierge({
                       onChange={(e) => setSelectedSalon(e.target.value)}
                       className="w-full bg-[#FAF7F2] border border-[#D4CBB8] px-4 py-3 text-sm text-[#161412] focus:outline-none focus:border-[#C45C39]"
                     >
-                      {SALONS.map((s) => (
+                      {salons.map((s) => (
                         <option key={s.city} value={s.city}>
                           {s.city}
                         </option>
@@ -169,13 +205,15 @@ export default function SalonConcierge({
                       htmlFor="guest-name"
                       className="block text-[11px] uppercase tracking-[0.2em] text-[#6B6155] mb-2"
                     >
-                      Имя и фамилия
+                      {lang === "en" ? "Full Name" : "Имя и фамилия"}
                     </label>
                     <input
                       id="guest-name"
                       type="text"
                       required
-                      placeholder="Александр Соколов"
+                      placeholder={
+                        lang === "en" ? "Alexander Mercer" : "Александр Соколов"
+                      }
                       value={guestName}
                       onChange={(e) => setGuestName(e.target.value)}
                       className="w-full bg-[#FAF7F2] border border-[#D4CBB8] px-4 py-3 text-sm text-[#161412] placeholder:text-[#998F82] focus:outline-none focus:border-[#C45C39]"
@@ -187,7 +225,7 @@ export default function SalonConcierge({
                       htmlFor="guest-contact"
                       className="block text-[11px] uppercase tracking-[0.2em] text-[#6B6155] mb-2"
                     >
-                      Телефон или E-mail
+                      {lang === "en" ? "Phone or E-mail" : "Телефон или E-mail"}
                     </label>
                     <input
                       id="guest-contact"
@@ -206,7 +244,9 @@ export default function SalonConcierge({
                     htmlFor="visit-date"
                     className="block text-[11px] uppercase tracking-[0.2em] text-[#6B6155] mb-2"
                   >
-                    Предпочтительная дата визита
+                    {lang === "en"
+                      ? "Preferred Appointment Date"
+                      : "Предпочтительная дата визита"}
                   </label>
                   <input
                     id="visit-date"
@@ -219,14 +259,15 @@ export default function SalonConcierge({
 
                 <div className="pt-2 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
                   <p className="text-xs text-[#6B6155] max-w-xs">
-                    Конфиденциальность обращения гарантируется уставом
-                    мануфактуры Valmont &amp; Fils.
+                    {lang === "en"
+                      ? "Strict client discretion is guaranteed by the charter of Valmont & Fils."
+                      : "Конфиденциальность обращения гарантируется уставом мануфактуры Valmont & Fils."}
                   </p>
                   <button
                     type="submit"
                     className="px-8 py-4 bg-[#11100E] text-[#FAF7F2] text-xs uppercase tracking-[0.22em] hover:bg-[#C45C39] transition-colors duration-500 cursor-pointer"
                   >
-                    Отправить запрос
+                    {lang === "en" ? "Submit Inquiry" : "Отправить запрос"}
                   </button>
                 </div>
               </form>

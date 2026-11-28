@@ -1,6 +1,7 @@
 import React from "react";
+import type { Lang } from "@/data/watches";
 
-export default function Footer() {
+export default function Footer({ lang }: { lang: Lang }) {
   return (
     <footer className="bg-[#11100E] text-[#F6F1E7] border-t border-[#2A2622] py-16">
       <div className="max-w-[1440px] mx-auto px-6 sm:px-10 lg:px-16">
@@ -10,43 +11,45 @@ export default function Footer() {
               VALMONT &amp; FILS
             </span>
             <p className="text-sm text-[#A69C8F] leading-relaxed max-w-sm font-light">
-              Независимая мануфактура высокого часового искусства в долине
-              Валь-де-Травер. Ручная разработка, сборка и регулировка
-              собственных калибров с 1894 года.
+              {lang === "en"
+                ? "Independent haute horlogerie manufacture in the Val-de-Travers valley. Designing, finishing, and regulating proprietary calibres by hand since 1894."
+                : "Независимая мануфактура высокого часового искусства в долине Валь-де-Травер. Ручная разработка, сборка и регулировка собственных калибров с 1894 года."}
             </p>
           </div>
 
           <div className="md:col-span-3 space-y-3 text-xs uppercase tracking-[0.18em]">
-            <p className="text-[#787066] mb-3">Разделы</p>
+            <p className="text-[#787066] mb-3">
+              {lang === "en" ? "Navigation" : "Разделы"}
+            </p>
             <a
               href="#top"
               className="block text-[#D8CFC2] hover:text-[#C45C39] transition-colors"
             >
-              Мануфактура
+              {lang === "en" ? "Manufacture" : "Мануфактура"}
             </a>
             <a
               href="#caliber-3d"
               className="block text-[#D8CFC2] hover:text-[#C45C39] transition-colors"
             >
-              Механика 3D
+              {lang === "en" ? "3D Calibre" : "Механика 3D"}
             </a>
             <a
               href="#collection"
               className="block text-[#D8CFC2] hover:text-[#C45C39] transition-colors"
             >
-              Коллекция
+              {lang === "en" ? "Collection" : "Коллекция"}
             </a>
             <a
               href="#craftsmanship"
               className="block text-[#D8CFC2] hover:text-[#C45C39] transition-colors"
             >
-              Ремесло
+              {lang === "en" ? "Craftsmanship" : "Ремесло"}
             </a>
           </div>
 
           <div className="md:col-span-4 space-y-2 text-sm text-[#A69C8F]">
             <p className="text-xs uppercase tracking-[0.18em] text-[#787066] mb-3">
-              Флерье, Швейцария
+              {lang === "en" ? "Fleurier, Switzerland" : "Флерье, Швейцария"}
             </p>
             <p>Rue du Temple 14, 2114 Fleurier</p>
             <p>Canton de Neuchâtel, Suisse</p>
@@ -58,7 +61,11 @@ export default function Footer() {
         </div>
 
         <div className="pt-8 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 text-xs text-[#787066]">
-          <p>© 2026 Manufacture Valmont &amp; Fils SA. Все права защищены.</p>
+          <p>
+            {lang === "en"
+              ? "© 2026 Manufacture Valmont & Fils SA. All rights reserved."
+              : "© 2026 Manufacture Valmont & Fils SA. Все права защищены."}
+          </p>
           <p className="tracking-[0.14em] uppercase">
             Poinçon de Fleurier · Swiss Made
           </p>
