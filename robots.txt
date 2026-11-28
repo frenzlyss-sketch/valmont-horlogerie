@@ -1,0 +1,4 @@
+User-Agent: *
+Allow: /
+
+Sitemap: https://frenzlyss-sketch.github.io/valmont-horlogerie/sitemap.xml
